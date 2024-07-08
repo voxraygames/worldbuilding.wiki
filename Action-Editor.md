@@ -1,7 +1,5 @@
 See also: [[Quest markers]]
 
-The original design for this system is here and still worth reading for context: https://github.com/aardappel/matvoxels/issues/90
-
 To start editing actions, first add game entities to the world that these actions are to be used with, in particular NPCs and a "player start" entity. These entities have an "action" identifier that you will use to attach actions. You can have multiple NPCs with the same action identifier: this will cause them all to have the same shared dialogue.
 
 For the NPCs you can use any idea that make sense to you, but for the player start, use the `player_spawn` action id:
