@@ -23,7 +23,6 @@ We like to be open and share what are essentially internal technical docs, so do
 
 ## Game Design
 * [[Game Design]]
-* [[Gameplay modes]]
 * [[Item Design]]
 * [[Game Design Bias]]
 
