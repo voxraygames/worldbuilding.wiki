@@ -1,5 +1,3 @@
-Move here from https://github.com/aardappel/matvoxels/issues/133
-
 It is important that we build up a correct set of materials for all world objects for crafting and destruction.
 
 We can now assign materials even after the fact, and for sub models in multi_ files, see https://github.com/aardappel/matvoxels/wiki/Model-Metadata, so it is important we have the right ones available!
