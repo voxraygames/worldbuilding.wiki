@@ -22,7 +22,6 @@ We like to be open and share what are essentially internal technical docs, so do
 * [[Adding or Updating a Monster in game.]]
 
 ## Game Design
-* [[Crafting Progression]]
 * [[Game Design]]
 * [[Gameplay modes]]
 * [[Item Design]]
