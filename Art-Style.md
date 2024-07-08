@@ -1,4 +1,4 @@
-We're going for a "modular voxel" look, or what Martin dubbed an "ascii art style" for voxels.
+We're going for a "modular voxel" look, or in a way "ascii art style" for voxels.
 
 What that means is that absolutely everything is built from voxel "blocks" that are 9x9x9 voxels in size (each voxel being about 4cm, see below), and everything that is a bigger object/model is made of multiple of them, but in such a way that where-ever possible, it is *modular*.
 
@@ -14,7 +14,7 @@ This has several consequences:
 
 So, the modular style is something we want to emphasize and embrace as style, rather than try to "hide" it as may be a natural tendency when going for a realistic look.
 
-Note for artists: we DO have a way to make larger than 9x9x9 voxel models out of 1 piece, and we will use these on occasion where they visually make sense, and trying to make it modular would be hard. We just want to minimize the amount of times where we have to do this, where possible.
+Note for artists: we DO have a way to make larger than 9x9x9 voxel models out of 1 piece, and we will use these where they visually make sense, and trying to make it modular would be hard. We just want to minimize the amount of times where we have to do this, where possible.
 
 Example from the 2d world that exemplifies this style (Terraria):
 
@@ -51,7 +51,7 @@ Most tile-based 2D games use extensive sets of material transition tiles, which 
 
 That said, for materials that are used many in a row, this will start to look repetitive. Instead of transition tiles, it is thus important that:
 * We author many variations for a particular material, and those variations should try to look fairly different from eachother. These can then be placed randomly.
-  * In some cases, we can load a model as having 4 different rotations, and just using these 4 randomly already provides a lot of variation.
+  * The engine automatically provides 4 different rotations, and just using these 4 randomly already provides a lot of variation.
 * We don't just use a single material for large stretches. Dirt should have rocks and roots in them. Grass should be alternated with flowers and other vegetation. etc.
 * We can still use larger unique models (of e.g. 18x18x18) on occasion to break up the monotony of a material or model.
 
@@ -63,60 +63,17 @@ But there are also efficiency and gameplay reasons to prefer such blocks:
 
 For rendering, a block that has only one single voxel set is the most expensive possible block to render, as the raytracer can't bypass it as being an empty block, and yet it is 95% likely not going to hit anything in that block and thus the ray must continue after an expensive per-voxel traversal.
 
-For physics, all the basic physics runs on blocks, not voxels. While we may at some point add per-voxel physics, this may not be as desirable as you think, because blocks with few voxels set in them would cause the player to unexpectedly collide with geometry they can hardly see. Having blocks that are visually "mostly solid" or "empty" also results in gameplay that is most predictable, floors that feel smooth even if they have fine voxel detail, etc etc.
+For physics, all the basic physics runs on block bounding boxes, not voxels. While we may at some point add per-voxel physics, this may not be as desirable as you think, because blocks with few voxels set in them would cause the player to unexpectedly collide with geometry they can hardly see. Having blocks that are visually "mostly solid" or "empty" also results in gameplay that is most predictable, floors that feel smooth even if they have fine voxel detail, etc etc.
 
 In addition, when models break apart, any blocks with few solid voxels in them will look odd.
 
 The ideal blocks thus have between 40% and 80% solid voxels. Less than 40% causes the above issues, and more than 90% means a block looks fully solid, and thus lacks geometric detail visually.
-
-# Theme
-
-We don't have a set theme yet. To some extend that is intentional, because we are focused on "user generated content", so we can't be overly specific on theme, it has to be possible to drag this game into all sorts of plausible directions.
-
-That said, one thing is different from Minecraft or anything voxel-y this may be compared to: guns will be central to gameplay. So we're by definition going for a slightly older crowd than Minecraft/Roblox, and thus a more mature style. At the same time voxels will always be somewhat cartoony, so a blend between that matureness and inherent cartoonyness has to be achieved. That is probably asking for the impossible, but here we are.
-
-Guns would normally imply "modern times" but would not take that too literally, and a blend between that and some older rustic-ness is fine. I certainly don't want to make a game that's entirely set in offices and back-alleys, will want nice outdoor areas, and the human made structures can be some interesting own style that is allowed to use older materials like stone and wood, without necessarily falling into a well-defined old+new theme like steampunk (though borrowing from that is fine).
-
-That said, if we have to pick a style "center of gravity" to lean on, what is called "DieselPunk" seems like it would be a strong pick. It is modern enough that it can have a nice variety of fairly modern looking guns (moreso than SteamPunk), but it is also old enough that we have a lot of leeway in style and not needing to conform to any actually existing guns. Style is often nice and chunky with suits voxels. Mature yet somewhat cartoony. (Note: DieselPunk has been used in some games in association with Nazi Germany (e.g. Wolfenstein NWO), would definitely NOT want to go that direction. I am using this style specifically as an indicator of how to mix the old with new, not any relation with history. If the Nazi connection in this style is too strong, we can pick our own historical marker, e.g. say it is a style from a fantasy version of the year 1900 or whatever).
-
-Another aspect is that we'll have crafting, and we want this to use materials from the natural environment as well without going all sci-fi. With an older fantasy style like DieselPunk it is slightly more plausable feeling you could craft guns from the iron ore you just smelted than with a modern day setting.
-
-Our "monsters" will fall apart in bits and pieces, blocks wise. Being built from blocks is not very organic, so that would very much fit with "robots" as well. Or maybe they are a blend between organic monster and robot?
-
-So in the end, the theme/style has to be a blend of things that fits the above parameters, and to some extend follows the strange tech we're building on.
-
-I expect the above will be refined into more of an own style with the (future) art & design team!
-
-As for an example of where "theme" in games are headed, here I am playing Tiny Tinas Wonderlands, where I am being shot at by a zombie with a machine gun in a beanstalk environment while trying to reach a cathedral, wielding crossbolt-launcher that looks suspriciously like some kind of rifle, waiting for my mushroom companion to reach the enemy. My spells have been recharged and are ready to be cast (so I can change enemies into sheep). Not saying we need to go quite this comical but there is room in themes to be flexible.
-
-![image](https://user-images.githubusercontent.com/4663648/166629091-4232e4be-44fb-434e-885a-8161fd298b7c.png)
 
 # Tools
 
 We've used MagicaVoxel so far for our base voxel blocks, but will happily add support for other voxel editors.
 
 Making a larger model from voxel blocks is something that will typically happen using the in-game editor.
-
-We use git/github for sharing and code & art that goes into the project.
-
-# Art Test?
-
-If you're reading this because you're trying to model something that fits the above, then I recommend trying to create a "monster" (or robot, or a blend between the two). Try and make it modular according to the above description. Basically, along the lines of this test monster I (Wouter) made below, but way prettier!
-
-The cool thing about this monster is that you can shoot for example one of his eyes off independently.. he'll fall apart block by block, in a way that appears to make sense?
-
-NOTE TO ARTISTS: this is all temporary visuals created a by programmer, not indicative of the way the game is intended to look.. that's where you come in!
-
-![screenshot-2022-05-10-12-08-13](https://user-images.githubusercontent.com/4663648/167704241-e00c8637-f6a0-4b70-aa01-54d35af49d1f.jpg)
-
-And here the poor guy has been shot at, and is missing some blocks:
-
-![screenshot-2022-05-10-12-09-29](https://user-images.githubusercontent.com/4663648/167704254-ec2d5758-ab2e-47aa-923f-fe66b542216e.jpg)
-
-with some path-tracing (currently too slow):
-
-![screenshot-2022-05-10-12-17-16](https://user-images.githubusercontent.com/4663648/167706087-67c93a3d-2ce0-4488-b8ea-8a8d4f42ecd2.jpg)
-![screenshot-2022-05-10-12-16-17](https://user-images.githubusercontent.com/4663648/167706224-c7a3051c-50d0-42ad-b9f2-41b658e86028.jpg)
 
 # Snapping
 
