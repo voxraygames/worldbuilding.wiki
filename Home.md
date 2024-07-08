@@ -13,7 +13,6 @@ We like to be open and share what are essentially internal technical docs, so do
 
 ## Level Design
 * [[World Building Style Guide]]
-* [[Art Design workflow]]
 * [[Action Editor]] and [[Quest markers]]
 * [[Entities]]
 * [[Triggers]]
