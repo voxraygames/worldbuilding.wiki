@@ -1,5 +1,3 @@
-From the discussion in https://github.com/aardappel/matvoxels/issues/28
-
 Rather than have every possible voxel block be its own "material" (which would hard to use, as we'll end up with thousands, and then ensuring you have the right materials to build anything would be a crazy puzzle), we have the concept of "canonical" materials.
 
 Every voxel block maps to such a canonical material (when e.g. you destroy an object), and likewise, when you craft a more complex object, you can use 
@@ -7,25 +5,25 @@ these canonical materials to obtain something consisting of more specific voxel 
 
 - `mats/canonical` contains the canonical materials, so here we find `wood.vox` etc.
   - See [[Material List]] for a full list of materials.
-- voxels files anywhere else must start with their canonical material they made out of, so for example `mats/building/wood_door.vox`
+- Voxels files can indicate the material they are made out of:
+  - By naming the file such that it starts with the material name, for example `mats/building/wood_door.vox`.
+  - By specifying the material in a metadata `.json` file, see [[Model Metadata]].
+  - If a `.vox` file contains multiple models (its name starts with `multi_`), the material can similarly be prefixed to the node name inside MagicaVoxel.
 - the engine assigns materials automatically based on this, and a destroyed `wood_door` causes `wood` to be placed in the inventory.
-- any `.vox` loaded that does not match a canonical material will get the default `garbage` type assigned which is not used for constructing anything.. this should be avoided.
+- any `.vox` loaded that does not have a canonical material specified will get the default `garbage` type assigned which is not used for constructing anything.. this should be avoided.
 - if `wood_door.vox` contains metal bracing, we will optionally allow it to be specified in `wood_door.json` which blocks are metal. This is only needed if 2 materials are used in a single .vox file, instead, if the 2 material parts are in separate .vox files and then joined into a brush in-game, then this distinction is preserved automatically. See [[Model Metadata]] on how to specify this.
-- Any composite model can easily be shown to the player what materials they need in their inventory to craft it, e.g. `wood_door: 15 wood, 3 metal`. These crafting requirements can also be overridden in the `.json`, see [[Model Metadata]].
-- Anyone can easily introduce a new material by putting an appropriate model in `mats/canonical` (and a brush in `brush/canonical_piles`) and then using the same name in model names, no programmer intervention required. Even if not doing anything particular for gameplay, a new material enriches the system of crafting requirements automatically. See here for a full list: [[Material List]]
-- Deprecated: You may find filenames, or node names that have a `4` in them, like `wood_4_door.vox`. This used to be the way to specify the number of rotations required. Typically an object that can be placed in the world needs 4 rotations (or 2, or 1), and one used as a sprite needs 1. But because the vast majority of .vox files need 4, 4 rotations is now the DEFAULT, meaning you don't need to specify it anymore. It doesn't hurt having it in the name, and you shouldn't go remove it from old names. Instead, it is now important that when 4 rotations are not required (such as anything used as a sprite, like monsters and any gameplay items) you explicitly specify `item_type` as something other than `"Model"` in the metadata to not waste GPU memory, loading time, etc. Please see [[Model Metadata]] for details.
-
-You can also specify material in the `.json` metadata file instead, for example if you want to change the material without changing the filename, see [[Model Metadata]]
+- A new material can be introduced by putting an appropriate model in `mats/canonical` (and a brush in `brush/canonical_piles`) and then using the same name in model names. See here for a full list: [[Material List]]
+- Deprecated: You may find filenames, or node names that have a `4` in them, like `wood_4_door.vox`. This used to be the way to specify the number of rotations required. Because the vast majority of .vox files need 4, 4 rotations is now the DEFAULT, meaning you don't need to specify it anymore. It doesn't hurt having it in the name, and you shouldn't go remove it from old names.
 
 # Loading multiple models from a single vox file
 
-In MagicaVoxel, create a scene that contains multiple voxel blocks you want to use. Make sure for each of them you go into the right-side `Outline` tab, and for each model in the scene, right click on the default name that says `<vox>` and replace it with a name that conforms to the above rules, e.g. `wood_4_door`.
+In MagicaVoxel, create a scene that contains multiple voxel blocks you want to use. Make sure for each of them you go into the right-side `Outline` tab, and for each model in the scene, right click on the default name that says `<vox>` and replace it with a name that conforms to the above rules, e.g. `wood_door`.
 
 Now save the file itself with a name that starts with `multi_`, e.g. `mats/buildings/multi_buildingkit2.vox`. In the in-engine editor, load this voxel file, and it will instead of just 1 load all the individual models into your inventory, that you can use as normal to build things.
 
 If a map or brush file refers to one such model, it will always load all of them, so best used for models that are indeed used together.
 
-On the technical side: loading such a file will producer multiple `Generator`s, each with a name like `mats/buildings/multi_buildingkit2:wood_door`. A reference to such a name will cause all of them to be loaded, so future references just resolve without loading.
+On the technical side: loading such a file will produce multiple `Generator`s, each with a name like `mats/buildings/multi_buildingkit2:wood_door`. A reference to such a name will cause all of them to be loaded, so future references just resolve without loading.
 
 As with the filenames above, once you set these model names and they are referred to in map or brush files, renaming them will make them not load anymore.
 
