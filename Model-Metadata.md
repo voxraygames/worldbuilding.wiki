@@ -1,0 +1,76 @@
+`.vox` (and `.mbfb` (brush)) files can come with a `.json` file that specified metadata about the model(s) contained in the file.
+
+For example:
+
+```
+{
+    object_type: "container",
+}
+```
+
+Specifies that the model should represent a container when loaded into the game world.
+
+You give these files a the same name as the corresponding model file, just with the extension replaced by `.json`.
+You can also place a literal `.json` file (no filename part, filename starts with `.`) in a directory, and this file will be loaded for ALL files in that directory that do not have their own metadata file.
+
+Here are all the fields you can specify:
+
+* `item_type`: Default `"Model"` (an item which can be placed in the world), can also be one of `"Armor" "Bag" "Boost" "Boot" "Gun" "Tool" "Resource" "Material" "Spell"` etc.
+  * If this is a model which is not directly intented to be handled by the player in gameplay (such as monster/npc models), make sure to set the type to `"Sprite"`.
+  * This is the "root type" of a model, it is important that you set this property correctly if the model is not intended to be a world object, as it avoids them being used incorrectly in gameplay or editing. Also, world objects use 4x as much GPU memory (for rotations) than sprites and other gameplay items.
+  * If a `Boost`, you can optionally specify a sub-type, e.g. `"Boost:Health"` (which is the defaulty, or `"Stamina" "Food", "Magic"`)
+  * For `Spell`, subtypes are on https://github.com/aardappel/matvoxels/issues/141
+* `object_type`: a static world object if not set. Can be one of `"container", "harvestable", "message", "trigger_src", "trigger_dst", "trigger_src_dst"`. This only applies when `item_type` is `"Model"`.
+* `auto_rotate`: default `false`, specifies that this represent a bulk item where the rotation doesn't matter (such as a plant or rock), which means the editor will automatically rotate the model each time it is placed. this makes it easy to a more varied look when placing many of them.
+* `bsm`: a "block shader material" object, default value `{ spec_intensity: 0.3, emissive: 0.0 }`. You can use this to influence the look of the model.
+  * The emissive value makes the whole object emissive, and injects light into the world that bounces against nearby surfaces. This is separate from the emissiveness of individual voxel palette entries, which mostly brightens just those voxels and affects blooming. So you'll want to use one or the other depending on use case: For an object that is almost entirely emissive, use the object value, for an object which is mostly non-emissive but has emissive details, use palette entries. You may sometimes want to use both, e.g. some amount of object emissiveness with some additional palette emissiveness, for light sources.
+* `item_attrs` (`[int]`): specifies the attributes for this item, which must correspond to the `attr_definitions` in code.
+* `interact`: a string indicating it should by default be associated with a certain kind of action/quest host, such as for vending machines etc. Something starting with `workbench_` is a workbench, and its type is the rest of the string. Other strings trigger an action host, much like NPCs.
+* `material` (string): this override the equivalent settings that may have been specified in the filename / node name. The idea is that generally you want to specify this in the filename (or for a `multi_` file in the MV node names) simply because every .vox needs a material and this avoids having to create a ton of `.json` files alongside them. But sometimes you want to change a material after the fact and can't change the filename anymore, so then this feature will be helpful. See [[Materials for gameplay]] for details on material assignment.
+* `material_override`: if you specify `material`, the file this is associated with will result in a single material, and the amount of material depends on the amount of block. Using `material_override` you can specify multiple materials, with an amount that is independent of its visual representation. For an example see `mats/building/mult_props.json`. The amount should be specified as an int where possible, but for items that are expected to be crafted in bulk (such as bullets) is allowed to be a float representing a smaller amount than 1. Since actual material usage will be in ints, it is important that for these items you specify `default_amount`, such that rounding doesn't make things unnecessarily expensive.
+* `default_amount` (int): specifies the amount of these items you get by default while crafting or buying. Should be an amount such that when multiplied with `material_override` you get whole numbers again.
+* `resource_override`: In addition to `material_override`, require these resources to craft this item. Specified as generator name + amount (int) each.
+* `destroy`: value 1..5 indicating the level of jackhammer required to destroy this item. Can be left unspecified (0), which means the level should be the max of all materials this object is made out of. For undestroyable use 10.
+* `weight`: Specify the weight that this model has. If not specified (on a model), it will be computed from material weights automatically. This is not meant to be a realistic weight: use what works for gameplay, though it is very roughly equivalent to kilos.
+* `value`: Specify the value (in coins a vendor will want to buy this item). If not specified (0.0) it will be computed from the value of materials. Use floats to allow to specify value of small things bought in quantities, but will be rounded up to integer coins by vendors.
+* `uname`: User facing name for use in the UI for models that can be an item in the inventory, e.g. `Reenforced Leather Armor`. If not set, will show the generic category name set by `item_type`, e.g. `Armor`.
+* `sub`: allows you to specify metadata for `multi_` .vox files. Each element of this list corresponds to one sub element of the file, and you specify the `sub_name` property for each to see which you are talking about. See `mats/building/mult_props.json` for an example. Any property not set in this sub metadata will be "inherited" from the parent, so you can still set properties just once for the whole file, and optionally override them in the sub.
+* `fpp` and `muzzlefpp`: See any of the weapon models for an example.
+* `behavior`: The default behavior when this object is triggered. It must have `object_type` of `trigger_dst` or `trigger_src_dst` for this to have any effect.
+* `move_sound`: Sound played when this object is moved between inventory/containers.
+* `use_sound`: Sound played when this object is used.
+* `step_sound`: Sound played when the local player walks on this material. Only valid if `item_type` is `"Material"`.
+* `alpha_multiplier`: normally, any blocks "alpha" value gets computed by the amount of solid voxels in the block, and less than 10% solid
+  voxels is considered "empty" for physics, raycasts and such. If this gives the wrong results for a model, the alpha can be artificially boosted
+  (or reduced) to change the blocks in the model that count as solid.
+* `ladder`: (bool) functions as a ladder along the +X and -X directions (as seen in MagicaVoxel, but then can be rotated arbitrarily in game).
+* `sequence_mode`: (int) when a file is not a `multi_` file but does contain multiple objects, this flags specifies what that means:
+    * `0` (default): this is an animation. should be 2..4 objects of the same size.
+    * `1`: these are variants of the same thing, can be any amount of objects of the same size. `auto_rotate` is implied, which in this case will cycle thru all the variants as you place them in the editor.
+
+You should generally only specify fields that are not at their default values.
+
+`mats/building/multi_props.json`:
+```
+{
+    sub: [
+        {
+            sub_name: "garbage_4_chest_6",  // Futuristic crate.
+            is_container: true,
+            // Specify a specific set of materials this drops/requires, instead of relying on block count.
+            material_override: [
+                { name: "steel", amount: 10 },
+                { name: "glass", amount: 1 },
+            ]
+        },
+        {
+            sub_name: "garbage_4_chest_7",  // regular metal barrel.
+            material: "steel",  // Override the "garbage" in the name, amount is 8, since its 2x2x2 blocks.
+        },
+    ]
+}
+```
+
+### Making items craftable in-game
+
+Giving an item the right stats using the above properties to craft it does not automatically make it available for crafting in-game. A level designer decides what each workbench may craft for each world independently, see also [[Action Editor]]. There are however presets of sets of items that you can easily load in [[Action Editor]] that many worlds will use as-is, and what is available in those is currently specified in `actions.lobster`, see the `Craftables` actions.
