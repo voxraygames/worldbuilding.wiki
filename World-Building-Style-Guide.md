@@ -1,4 +1,4 @@
-We already have https://github.com/aardappel/matvoxels/wiki/Art-Style which was created both to help in the process of recruiting artists, and to explain how to work in our particular technology. For anyone doing world-building, the above should be read first, before reading this document, to be familiar with the scale and format of the art used.
+We already have [[Art Style]] which was created to explain how to work in our particular technology. For anyone doing world-building, the above should be read first, before reading this document, to be familiar with the scale and format of the art used.
 
 # Scale
 
@@ -19,13 +19,13 @@ For comparison, our world sizes translate to:
 ### 2. Aesthetic:
 Voxels also don't scale so well aesthetically, they really are the prettiest when staying close to certain sizes and certain detail levels. If you tried to make something really huge out of voxels, it be challenging to find the right kinds of detail to keep making it look interesting. Something really big would likely not look so good.
 
-To some extent, voxels benefit from uniformity, meaning you want to make small things bigger and big things smaller.
+To some extent, voxels benefit from uniformity, meaning you want to *make small things bigger and big things smaller*.
 ### 3. Gameplay:
 We've seen a development in games to larger and larger game worlds, because a) it's cheap nowadays, and b) it sounds impressive, makes for good marketing, and gives gamers a sense of getting "a massive world to explore".
 
 But we all know the reality of it: large amounts of barren landscape between quests that doesn't contribute to gameplay, and the need for vehicles or teleportation to get around. Walking around in the game world feels like a chore unless part of an organized quest.
 
-While I don't want to back to the days where games had only cramped indoor levels, and we're generally making an "open world" game, it makes a lot more sense for to have a slightly less crazy scale, and focus more worlds that are carefully crafted beginning to end, and a packed with gameplay thru out.
+While I don't want to back to the days where games had only cramped indoor levels, and we're generally making an "open world" game, it makes a lot more sense to have a slightly less crazy scale, and focus more worlds that are carefully crafted beginning to end, and a packed with gameplay thru out.
 
 Also, some of these modern games ship the entire game in a single world (50hrs of gameplay), we want to aim for worlds where the average playtime is maybe 2-3 hrs (that's just an average, worlds that play in half an hour or take 20 hrs should also be possible). So that also naturally leads to smaller worlds.
 
@@ -39,7 +39,7 @@ A size 10 world (medium):
 
 Tried to take a screenshot of a size 11 world, but it looked largely the same as the size 10 since all the new terrain is outside of the fog. It feels positively huge to fly around, even though it objectively isn't.. but it will feel big if it contained all crafted gameplay experiences.
 
-One of the most impressive games I've ever played in terms of packing a lot of hand-crafted detail and gameplay in what still feels like an open world game are the Gothic and Risen series. Here's a hand-drawn map (couldn't find a more realistic map) of what is probably a 500x500 meter area of land, densely packed with hand crafted areas with all unique NPCs and monster encounters:
+One of the most impressive games I've ever played in terms of packing a lot of hand-crafted detail and gameplay in what still feels like an open world game are the Gothic and Risen series. Here's a hand-drawn map (couldn't find a more realistic map) of what is probably a 500x500 meter area of land, densely packed with hand crafted areas with all unique NPCs and monster encounters that you play for 20+ hrs:
 
 ![image](https://user-images.githubusercontent.com/4663648/187306053-4a9cc1fd-c04d-4fcc-82a2-8bbe4a06cef9.png)
 
