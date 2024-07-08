@@ -19,5 +19,3 @@
 # Other Game Design Notes
 
 More on the general game design direction: [[Game Design Bias]]
-
-Anything not covered on this page may already be covered in [[Old Game Design Notes]]
