@@ -6,21 +6,21 @@ You typically do NOT need to know or read all of these topics to make things in 
 We like to be open and share what are essentially internal technical docs, so don't worry if you find something that you don't understand what it is for :)
 
 ## Art
-* [[Art Style]]
 * [[Materials for gameplay]] and [[Model Metadata]] and [[Material List]]
-* [[Skeletal Animations]] and [[Adding or Updating a Monster in game.]]
+* [[Art Style]]
 * [[Asset Creation Style Guide]]
+* [[Skeletal Animations]] and [[Adding or Updating a Monster in game.]]
 
 ## Level Design
 * [[World Building Style Guide]]
 * [[Art Design workflow]]
-* [[Adding or Updating a Monster in game.]]
 * [[Action Editor]] and [[Quest markers]]
 * [[Entities]]
-* [[File name remapping]]
 * [[Triggers]]
 * [[Multi‐Place-Objects-in-the-Editor]]
 * [[Regions]]
+* [[File name remapping]]
+* [[Adding or Updating a Monster in game.]]
 
 ## Game Design
 * [[Crafting Progression]]
