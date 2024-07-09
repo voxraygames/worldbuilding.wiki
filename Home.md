@@ -20,6 +20,7 @@ We like to be open and share what are essentially internal technical docs, so do
 * [[Regions]]
 * [[File name remapping]]
 * [[Adding or Updating a Monster in game.]]
+* [[Timelapse Viewer]]
 
 ## Game Design
 * [[Game Design]]
