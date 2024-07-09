@@ -5,7 +5,7 @@ Here's a video tutorial demonstrating how to use the animation editor:
 
 # Overview
 
-![lobster_matvoxels_oBSTVhKe2x](https://github.com/aardappel/matvoxels/assets/1245315/03df2334-1aa2-4fe6-aad4-2016c67bb603)
+![lobster_matvoxels_oBSTVhKe2x](existing_images/03df2334-1aa2-4fe6-aad4-2016c67bb603)
 
 * The list of animation files is at the top. There is one animation file for each monster.
 * `Save`: saves the file
@@ -20,14 +20,14 @@ Here's a video tutorial demonstrating how to use the animation editor:
 
 ## `Manage Model Mapping`
 
-![lobster_matvoxels_Yedb3RgyO5](https://github.com/aardappel/matvoxels/assets/1245315/9f9a449e-20ac-4c5f-a613-8221ad17df58)
+![lobster_matvoxels_Yedb3RgyO5](existing_images/9f9a449e-20ac-4c5f-a613-8221ad17df58)
 
 * `Mapping Pose`: Which binding pose to use. There should only be one per file
 * `Import Model`: Type the name of the model and click the `Import` button to load all bones by name from the `.vox` file. It will attempt to match the bone name to a submodel name in the `.vox` file
 
 ### `Bone Mapping`:
 
-![lobster_matvoxels_Z05Lix1hqB](https://github.com/aardappel/matvoxels/assets/1245315/db641351-7722-4046-a090-4628aab49c1d)
+![lobster_matvoxels_Z05Lix1hqB](existing_images/db641351-7722-4046-a090-4628aab49c1d)
 
 * `Variant`: Choose a variant for this bone mapping (e.g. a different face, etc.) These can be chosen by index when picking this monster in the level editor
 * `Asset`: The path to the model for this bone. It can be empty, but in that case it's better to remove the bone entirely
@@ -37,7 +37,7 @@ Here's a video tutorial demonstrating how to use the animation editor:
 
 ## `Manage Animation`:
 
-![lobster_matvoxels_ZJIu2dipx9](https://github.com/aardappel/matvoxels/assets/1245315/f691005f-bb02-4e72-9dac-c18a8291fcc8)
+![lobster_matvoxels_ZJIu2dipx9](existing_images/f691005f-bb02-4e72-9dac-c18a8291fcc8)
 
 * `Name`: The name to use for the `Rename`, `Duplicate`, `Add` buttons below
 * `Binding Pose`: Whether this animation is a binding pose
@@ -51,7 +51,7 @@ Here's a video tutorial demonstrating how to use the animation editor:
 
 ## `Manage Bone`:
 
-![lobster_matvoxels_uFfxb38mLB](https://github.com/aardappel/matvoxels/assets/1245315/40874def-b3b3-4350-bd3a-1ea0d0f3d1cc)
+![lobster_matvoxels_uFfxb38mLB](existing_images/40874def-b3b3-4350-bd3a-1ea0d0f3d1cc)
 
 * `Parent`: The parent bone of the currently selected bone
 * `Name`: The name to use for the `Rename` and `Add` buttons
@@ -61,7 +61,7 @@ Here's a video tutorial demonstrating how to use the animation editor:
 
 ## `Bone Data` (for a regular Animation):
 
-![lobster_matvoxels_XtkKPSYRyd](https://github.com/aardappel/matvoxels/assets/1245315/111f62ca-c531-4436-aed8-308681403160)
+![lobster_matvoxels_XtkKPSYRyd](existing_images/111f62ca-c531-4436-aed8-308681403160)
 
 * `RotMode`, `PosMode`: What kind of lerping to do for this bone, at this keyframe. Often `Linear` is fine
 * `Copy Rot`, `Copy Offset`: Copy the rotation or position of this bone, at this keyframe
@@ -69,13 +69,13 @@ Here's a video tutorial demonstrating how to use the animation editor:
 
 ## `Bone Data` (for Binding Pose):
 
-![lobster_matvoxels_CVsUVoxd1u](https://github.com/aardappel/matvoxels/assets/1245315/36dadee5-6252-4e6c-9b92-f4346a862b2f)
+![lobster_matvoxels_CVsUVoxd1u](existing_images/36dadee5-6252-4e6c-9b92-f4346a862b2f)
 
 * `X`, `Y`, `Z`: The relative offsets from the parent bone for the currently selected bone. You can also use the translate tool to move these
 
 ## Timeline
 
-![lobster_matvoxels_V8AQOL0e2l](https://github.com/aardappel/matvoxels/assets/1245315/72094266-86a0-47ca-a92b-b598d041d281)
+![lobster_matvoxels_V8AQOL0e2l](existing_images/72094266-86a0-47ca-a92b-b598d041d281)
 
 * `rot kf time`, `pos kf time`: The time of the current keyframe. You can change this to move the keyframe, or drag and drop on the timeline view
 * `curtime`: The current animation time. You can drag this slider, or drag on the timeline view

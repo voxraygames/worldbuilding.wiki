@@ -32,32 +32,32 @@ Also, some of these modern games ship the entire game in a single world (50hrs o
 A better scale has advantages that you can walk to every location, you can see future locations (but can't go there yet because you'd get killed!), etc. Walking across the map also gives you a better sense of place that the usual "teleport to the next icon" gameplay.
 
 A size 9 world (small):
-![screenshot-2022-08-29-17-44-33](https://user-images.githubusercontent.com/4663648/187304895-4eb4b025-4bd4-47b1-ae9b-1dacc8c676d4.jpg)
+![screenshot-2022-08-29-17-44-33](existing_images/187304895-4eb4b025-4bd4-47b1-ae9b-1dacc8c676d4.jpg)
 
 A size 10 world (medium):
-![screenshot-2022-08-29-17-46-10](https://user-images.githubusercontent.com/4663648/187304907-9c902ff6-8eb6-4c42-8ef5-6cf911acfce6.jpg)
+![screenshot-2022-08-29-17-46-10](existing_images/187304907-9c902ff6-8eb6-4c42-8ef5-6cf911acfce6.jpg)
 
 Tried to take a screenshot of a size 11 world, but it looked largely the same as the size 10 since all the new terrain is outside of the fog. It feels positively huge to fly around, even though it objectively isn't.. but it will feel big if it contained all crafted gameplay experiences.
 
 One of the most impressive games I've ever played in terms of packing a lot of hand-crafted detail and gameplay in what still feels like an open world game are the Gothic and Risen series. Here's a hand-drawn map (couldn't find a more realistic map) of what is probably a 500x500 meter area of land, densely packed with hand crafted areas with all unique NPCs and monster encounters that you play for 20+ hrs:
 
-![image](https://user-images.githubusercontent.com/4663648/187306053-4a9cc1fd-c04d-4fcc-82a2-8bbe4a06cef9.png)
+![image](existing_images/187306053-4a9cc1fd-c04d-4fcc-82a2-8bbe4a06cef9.png)
 
 And here's the largest village in the game, which only contains some 15 small houses and 57 unique NPCs, almost all involved in some quest:
 
-![harbour_town](https://user-images.githubusercontent.com/4663648/187481415-0cbf8b0c-cc6a-4c45-b1aa-692a261f8faf.gif)
+![harbour_town](existing_images/187481415-0cbf8b0c-cc6a-4c45-b1aa-692a261f8faf.gif)
 
 Map from the oldest game in the series, Gothic 1 (similar size world): 
 
-![image](https://user-images.githubusercontent.com/4663648/187509715-faa60367-b993-4b17-81e6-b2e391d25ed2.png)
+![image](existing_images/187509715-faa60367-b993-4b17-81e6-b2e391d25ed2.png)
 
 Another game, Oceanhorn, that achieved extremely dense open world gameplay areas. This is not practical for us to follow as an example, since it has a very different gameplay style, but it is a fun example for contrast:
 
-![image](https://user-images.githubusercontent.com/4663648/187510210-d47d77a5-ac5a-49e5-afeb-43903840b1b4.png)
+![image](existing_images/187510210-d47d77a5-ac5a-49e5-afeb-43903840b1b4.png)
 
 Compared with say Skyrim where you can go for a very long time not encountering anything:
 
-![image](https://user-images.githubusercontent.com/4663648/187534012-ac749cfe-8f7e-4b67-8f83-851d9380ea8e.png)
+![image](existing_images/187534012-ac749cfe-8f7e-4b67-8f83-851d9380ea8e.png)
 
 Here's a nice video showing maps getting ever bigger.. but not necessarily better: https://www.youtube.com/watch?v=LwXV0oLEfCM
 (And again, this is for whole-game-in-one-world-games, we want to have many worlds).

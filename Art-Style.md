@@ -18,13 +18,13 @@ Note for artists: we DO have a way to make larger than 9x9x9 voxel models out of
 
 Example from the 2d world that exemplifies this style (Terraria):
 
-![image](https://user-images.githubusercontent.com/4663648/166115409-94ea6dce-4720-4002-b1f5-f8e3e5ec7347.png)
+![image](existing_images/166115409-94ea6dce-4720-4002-b1f5-f8e3e5ec7347.png)
 
 Notice how the tyles are relatively small (like in our game), and how many things in the scene are built from small blocks rather than trying to make them single sprites (e.g. the tree on the left could arguably be prettier if it was a single sprite, but its blocky nature does give the whole world a consistent feel, like there's nothing special about that tree: it's made from the same "materials" as everything else).
 
 Similarly, Starbound:
 
-![image](https://user-images.githubusercontent.com/4663648/166116629-79673d65-1b81-450f-90f2-980152aa9bc0.png)
+![image](existing_images/166116629-79673d65-1b81-450f-90f2-980152aa9bc0.png)
 
 
 More examples:
@@ -32,10 +32,10 @@ More examples:
 * https://store.steampowered.com/app/1113220/ASCIIDENT/ an example of an ascii-art game. Of course we're not making anything remotely like this, but do note there's a certain visual attractiveness to this game due to its clearly modular nature that goes much beyond what you'd expect from a game based on.. text.
 
 In 3D, a very modular, low res scene that embraces blockyness can look pretty:
-![image](https://user-images.githubusercontent.com/4663648/166116298-c286b13b-bcad-4776-b75c-fbbfa1b58bc6.png)
+![image](existing_images/166116298-c286b13b-bcad-4776-b75c-fbbfa1b58bc6.png)
 
 Whereas high-res, unique voxels to me look ugly, I'd much prefer polygons instead:
-![Clipboard-1](https://user-images.githubusercontent.com/4663648/167702777-b2540474-0445-42aa-8808-52f0947a7a50.png)
+![Clipboard-1](existing_images/167702777-b2540474-0445-42aa-8808-52f0947a7a50.png)
 
 # Physical size of voxels.
 
@@ -81,9 +81,9 @@ Since the unique visual look we're going for may be hard to wrap your head aroun
 
 Lets look at minimalistic pixel art, and how that applies to art in "blocks" for our game.
 
-![Clipboard-4](https://user-images.githubusercontent.com/4663648/170545174-37d9acb9-5955-4ae5-ab95-908d2ddcaa88.jpg)
-![image](https://user-images.githubusercontent.com/4663648/170542313-4a6527fa-f95e-495e-a0a9-9b56495709f5.png)
-![Clipboard-3](https://user-images.githubusercontent.com/4663648/170545453-49a293e8-72dd-48ed-a262-1e4b559f8aef.jpg)
+![Clipboard-4](existing_images/170545174-37d9acb9-5955-4ae5-ab95-908d2ddcaa88.jpg)
+![image](existing_images/170542313-4a6527fa-f95e-495e-a0a9-9b56495709f5.png)
+![Clipboard-3](existing_images/170545453-49a293e8-72dd-48ed-a262-1e4b559f8aef.jpg)
 
 
 * Let's compare the pixel art human and the fully realistic human right next to him.

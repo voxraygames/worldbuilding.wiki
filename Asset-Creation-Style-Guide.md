@@ -541,7 +541,7 @@ Any floor you make may also have to work as a ceiling, so consider adding visual
 
 Ladders must be built with their climbable side in the -X and +X direction in MagicaVoxel.
 
-![MagicaVoxel_EFbUYvCWKq](https://github.com/aardappel/matvoxels/assets/1245315/f9f48d2f-b3c0-4118-9601-bb3a892007ac)
+![MagicaVoxel_EFbUYvCWKq](existing_images/f9f48d2f-b3c0-4118-9601-bb3a892007ac)
 
 ### Doors & Windows
 
