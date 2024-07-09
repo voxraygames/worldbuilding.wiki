@@ -5,12 +5,6 @@ You typically do NOT need to know or read all of these topics to make things in 
 
 We like to be open and share what are essentially internal technical docs, so don't worry if you find something that you don't understand what it is for :)
 
-## Art
-* [[Materials for gameplay]] and [[Model Metadata]] and [[Material List]]
-* [[Art Style]]
-* [[Asset Creation Style Guide]]
-* [[Skeletal Animations]] and [[Adding or Updating a Monster in game.]]
-
 ## Level Design
 * General editor intro [Editor doc](https://docs.google.com/document/d/1co2AFVdwy7VhKhUhGIwxOea_dHQM1h_cZtWNXWf2ks8/edit#heading=h.lfnnqlbxlyqh) (to be moved to wiki!)
 * [[World Building Style Guide]]
@@ -21,6 +15,12 @@ We like to be open and share what are essentially internal technical docs, so do
 * [[Regions]]
 * [[File name remapping]]
 * [[Timelapse Viewer]]
+
+## Art
+* [[Materials for gameplay]] and [[Model Metadata]] and [[Material List]]
+* [[Art Style]]
+* [[Asset Creation Style Guide]]
+* [[Skeletal Animations]] and [[Adding or Updating a Monster in game.]]
 
 ## Game Design
 * [[Game Design]]
