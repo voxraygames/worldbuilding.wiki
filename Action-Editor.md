@@ -4,12 +4,12 @@ To start editing actions, first add game entities to the world that these action
 
 For the NPCs you can use any idea that make sense to you, but for the player start, use the `player_spawn` action id:
 
-![screenshot-2023-06-12-11-30-09](existing_images/dcadd92b-3c7c-475b-af7d-1cf1fc10f0f5)
+![screenshot-2023-06-12-11-30-09](existing_images/dcadd92b-3c7c-475b-af7d-1cf1fc10f0f5.jpg)
 
 The action editor has a list of "hosts" in the top left (things that may contain actions, attached to NPCs etc) that is initially empty.
 Click on `Add` to get a lit of templates to use. Besides `Empty` (if you already know what you want), there are ones that are pre-populated for use as player spawn, quest, or workbench craftables. Add these to your list as you see fit. Then select a host, and make sure it contains the same id as you used in the entity.
 
-![screenshot-2023-06-27-13-14-20](existing_images/1711c6b7-38c6-47de-9fe2-f62c36d12716)
+![screenshot-2023-06-27-13-14-20](existing_images/1711c6b7-38c6-47de-9fe2-f62c36d12716.jpg)
 
 Each host contains a list of actions, which you can fill in next. Similar to hosts, the list of actions has `Add` and `Delete` buttons below it. Select an action to get an action editor window to the right. Each action has:
 

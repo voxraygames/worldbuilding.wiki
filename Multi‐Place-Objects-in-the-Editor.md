@@ -4,13 +4,13 @@ To enable it, you need to do the following:
 
 1. Set the key-binding in the settings. In this example, I'm using "left shift".
 
-![lobster_matvoxels_m6mOSZQX9E](existing_images/ddce3608-eade-4fca-9953-33728ecafa06)
+![lobster_matvoxels_m6mOSZQX9E](existing_images/ddce3608-eade-4fca-9953-33728ecafa06.jpg)
 
 Other key names can be found here: <https://github.com/aardappel/matvoxels/blob/349a7675dbe68f9e90bf0225e118eb19e6e614bd/src/userkey.lobster#L94-L102>
 
 2. Enable the multi-place option in the editor
 
-![lobster_matvoxels_ULrw3LEZDJ](existing_images/3797b398-30da-4e2a-a92a-1ce2888acdbc)
+![lobster_matvoxels_ULrw3LEZDJ](existing_images/3797b398-30da-4e2a-a92a-1ce2888acdbc.jpg)
 
 3. (Optional) Configure the multi-place merge volume size.
 
@@ -18,8 +18,8 @@ If the value is set to 1, then placing a grid of 1x1x1 objects (i.e. objects wit
 
 4. Choose an object, hold "left shift" and drag to create a grid of those objects.
 
-![lobster_matvoxels_cBgKvQPd7I](existing_images/c2e5c95f-427c-4445-a3cc-107e4e2cbffc)
+![lobster_matvoxels_cBgKvQPd7I](existing_images/c2e5c95f-427c-4445-a3cc-107e4e2cbffc.jpg)
 
 5. This will create a box in 3D, so if you want it to be flat on the ground, or vertical like a wall, you can use the "left ctrl" button to lock placement to a plane.
 
-![lobster_matvoxels_GJmQ7xV2lY](existing_images/d0feed91-93ca-469a-8daf-cdc97980d303)
+![lobster_matvoxels_GJmQ7xV2lY](existing_images/d0feed91-93ca-469a-8daf-cdc97980d303.jpg)
