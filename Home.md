@@ -17,6 +17,7 @@ We like to be open and share what are essentially internal technical docs, so do
 * [[Timelapse Viewer]]
 
 ## Art
+* [[Adding custom voxel art to worlds]]
 * [[Materials for gameplay]] and [[Model Metadata]] and [[Material List]]
 * [[Art Style]]
 * [[Asset Creation Style Guide]]
