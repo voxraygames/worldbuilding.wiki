@@ -47,6 +47,15 @@ Here are all the fields you can specify:
 * `sequence_mode`: (int) when a file is not a `multi_` file but does contain multiple objects, this flags specifies what that means:
     * `0` (default): this is an animation. should be 2..4 objects of the same size.
     * `1`: these are variants of the same thing, can be any amount of objects of the same size. `auto_rotate` is implied, which in this case will cycle thru all the variants as you place them in the editor.
+* `tileset`: (string) a unique id that makes this particular model part of a "tileset". If this id is the same for adjacent objects in the world, the model for these objects will be chosen and updated to the correct tile of a tileset to make them fit neatly. A tileset consists of 6 possible tiles, whose names should end in the given index:
+   * `_0`: none of the surrounding tiles match this one, i.e. a tile that has clearly marked borders/edges on all sides.
+   * `_1`: only 1 side is the same, i.e. a peninsula looking tile.
+   * `_2`: 2 sides the same, adjacent, i.e. a corner.
+   * `_3`: 3 sides the same, i.e. an object on the edge of a larger shape.
+   * `_4`: 4 sides the same, i.e. an object in the center.
+   * `_5`: 2 sides the same, but on opposite sides, i.e. the middle of a line.
+
+  There are examples of sets of brushes that conform to this pattern in `worlds/dev/landscape3x3.world`
 
 You should generally only specify fields that are not at their default values.
 
