@@ -44,6 +44,7 @@ Here are all the fields you can specify:
   voxels is considered "empty" for physics, raycasts and such. If this gives the wrong results for a model, the alpha can be artificially boosted
   (or reduced) to change the blocks in the model that count as solid.
 * `ladder`: (bool) functions as a ladder along the +X and -X directions (as seen in MagicaVoxel, but then can be rotated arbitrarily in game).
+* `explode`: (object) e.g. `{ force: 1.0, max_material: 3 }`.
 * `sequence_mode`: (int) when a file is not a `multi_` file but does contain multiple objects, this flags specifies what that means:
     * `0` (default): this is an animation. should be 2..4 objects of the same size.
     * `1`: these are variants of the same thing, can be any amount of objects of the same size. `auto_rotate` is implied, which in this case will cycle thru all the variants as you place them in the editor.
