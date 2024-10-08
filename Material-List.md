@@ -57,7 +57,7 @@ Some of these arguable could use more variation, e.g. should be have different k
   - [x] clay (1, 0.15)
   - [x] gravel (1, 0.2)
 - Glass: 
-  - [x] glass (3, 0.1)
+  - [x] glass (2, 0.1)  (this used to be 3, but since its so easy to break, 2 seems like it fits better)
 - Liquids
   - [x] water (1, 0.1)
   - [x] ice (1, 0.1)
