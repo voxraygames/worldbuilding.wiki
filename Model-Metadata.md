@@ -16,7 +16,7 @@ You can also place a literal `.json` file (no filename part, filename starts wit
 Here are all the fields you can specify:
 
 * `item_type`: Default `"Model"` (an item which can be placed in the world), can also be one of `"Armor" "Bag" "Boost" "Boot" "Gun" "Tool" "Resource" "Material" "Spell"` etc.
-  * If this is a model which is not directly intented to be handled by the player in gameplay (such as monster/npc models), make sure to set the type to `"Sprite"`.
+  * If this is a model which is not directly intended to be handled by the player in gameplay (such as monster/npc models), make sure to set the type to `"Sprite"`.
   * This is the "root type" of a model, it is important that you set this property correctly if the model is not intended to be a world object, as it avoids them being used incorrectly in gameplay or editing. Also, world objects use 4x as much GPU memory (for rotations) than sprites and other gameplay items.
   * If a `Boost`, you can optionally specify a sub-type, e.g. `"Boost:Health"` (which is the defaulty, or `"Stamina" "Food", "Magic"`)
   * For `Spell`, subtypes are on https://github.com/aardappel/matvoxels/issues/141
@@ -57,6 +57,31 @@ Here are all the fields you can specify:
    * `_5`: 2 sides the same, but on opposite sides, i.e. the middle of a line.
 
   There are examples of sets of brushes that conform to this pattern in `worlds/dev/landscape3x3.world`
+* `repair_meta`: (object)
+
+  ```
+  {
+    model: string,                         // When repaired, this is the model that replaces the object.
+    model_offset_nx: int = 0,              // What offset is needed when replacing the model in the -x direction.
+    model_offset_ny: int = 0,              // What offset is needed when replacing the model in the -y direction.
+    model_offset_nz: int = 0,              // What offset is needed when replacing the model in the -z direction.
+    model_offset_px: int = 0,              // What offset is needed when replacing the model in the +x direction.
+    model_offset_py: int = 0,              // What offset is needed when replacing the model in the +y direction.
+    required_materials: [MaterialAmount],  // Which materials are required to repair, e.g. { name: "wood", amount: 5 }
+    required_resources: [ResourceAmount],  // Which resources/items are required to repair, e.g. { name: "mdl/basic_chest", amount: 1 }
+  }
+  ```
+* `container`: (optional object)
+  ```
+    {
+      open_model: string,         // When container is emptied, which model to replace it with.
+      model_offset_nx: int = 0,   // Model offset, specified in the same way as in `repair_meta` above.
+      model_offset_ny: int = 0,
+      model_offset_nz: int = 0,
+      model_offset_px: int = 0,
+      model_offset_py: int = 0,
+    }
+  ```
 
 You should generally only specify fields that are not at their default values.
 
