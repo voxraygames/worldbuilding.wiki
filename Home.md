@@ -22,6 +22,7 @@ We like to be open and share what are essentially internal technical docs, so do
 * [[Art Style]]
 * [[Asset Creation Style Guide]]
 * [[Skeletal Animations]] and [[Adding or Updating a Monster in game.]]
+* [[Customizing NPC Heads]]
 
 ## Game Design
 * [[Game Design]]
