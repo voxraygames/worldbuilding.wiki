@@ -83,6 +83,9 @@ Here are all the fields you can specify:
     }
   ```
 
+* `workbench`: (string) one of `player` `wood` `stone` `iron` `smelter` `stove` `campfire` `magic`.
+  This determines the workbench the item will be crafted on if turned into a blueprint.
+
 You should generally only specify fields that are not at their default values.
 
 `mats/building/multi_props.json`:
