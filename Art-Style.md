@@ -45,6 +45,8 @@ For comparison, Minecraft eyeheight is 1.5 of their blocks, so our blocks are 3x
 
 Note that in first-person games (like ours), scale tends to feel different from the real world, i.e. you tend to feel larger than you are in game. So rather than trying to use real world measurements for things, use what feels right in game. Typically game scale will be bigger than real world, for example a stair step is designed to be exactly 1 block, which would be 36 cm, which would be way too big in the real world. But it feels just right in game.
 
+Rule of thumb: things that are smaller than the player tend to have a voxel size that is bigger than they would have in real life. Also, things that are bigger than the player tend to have a voxel size that is often smaller than they would have in real life. This is effectively a non-linear "compression" of scale that works well for a 1st person game (with wide fov), and a voxel game in particular.
+
 # Tiling
 
 Most tile-based 2D games use extensive sets of material transition tiles, which is feasible in 2D because the amount of combinations, while high, is still manageable, and authoring them is simple. In 3D, the amount of combinations would be excessive, hard to author, and use. So in line with the idea of modularity, we're going for a style of tile (block) that can fit any other block, because its detail is self-contained inside the block. The screenshot of Starbound above contains many such blocks, and has a much more "modular" look than most 2D games.
