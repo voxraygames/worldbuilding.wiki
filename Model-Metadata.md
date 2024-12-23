@@ -32,6 +32,17 @@ Here are all the fields you can specify:
 * `item_override`: In addition to `material_override`, require these items to craft this item. Specified as generator name + amount (int) each.
 * `destroy`: value 1..5 indicating the level of jackhammer required to destroy this item. Can be left unspecified (0), which means the level should be the max of all materials this object is made out of. For undestroyable use 10.
 * `weight`: Specify the weight that this model has. If not specified (on a model), it will be computed from material weights automatically. This is not meant to be a realistic weight: use what works for gameplay, though it is very roughly equivalent to kilos.
+* `stack_size`: Specify how many of this item can be stacked into a single slot in the inventory:
+  * 0: automatically compute based on the number of blocks and their materials.
+  * 1: big or heavy items: weapons, armors, large building pieces, trees.
+  * 10: medium items: smaller building pieces such as wooden boxes, health packs
+  * 25: small items: most foods.
+  * 100: heavier materials/resources, such as metals. bullets.
+  * 250: lighter materials.
+  * 1000: very light things, such as coins.
+  
+  You can specify any integer, which will automatically be rounded to the closest stack
+  category (just in case we ever change categories).
 * `value`: Specify the value (in coins a vendor will want to buy this item). If not specified (0.0) it will be computed from the value of materials. Use floats to allow to specify value of small things bought in quantities, but will be rounded up to integer coins by vendors.
 * `uname`: User facing name for use in the UI for models that can be an item in the inventory, e.g. `Reenforced Leather Armor`. If not set, will show the generic category name set by `item_type`, e.g. `Armor`.
 * `sub`: allows you to specify metadata for `multi_` .vox files. Each element of this list corresponds to one sub element of the file, and you specify the `sub_name` property for each to see which you are talking about. See `mats/building/mult_props.json` for an example. Any property not set in this sub metadata will be "inherited" from the parent, so you can still set properties just once for the whole file, and optionally override them in the sub.
@@ -39,11 +50,13 @@ Here are all the fields you can specify:
 * `behavior`: The default behavior when this object is triggered. It must have `object_type` of `trigger_dst` or `trigger_src_dst` for this to have any effect.
 * `move_sound`: Sound played when this object is moved between inventory/containers.
 * `use_sound`: Sound played when this object is used.
+* `impact_sound`: Sound played when object is shot with a gun. Only used for materials.
 * `step_sound`: Sound played when the local player walks on this material. Only valid if `item_type` is `"Material"`.
 * `alpha_multiplier`: normally, any blocks "alpha" value gets computed by the amount of solid voxels in the block, and less than 10% solid
   voxels is considered "empty" for physics, raycasts and such. If this gives the wrong results for a model, the alpha can be artificially boosted
   (or reduced) to change the blocks in the model that count as solid.
 * `ladder`: (bool) functions as a ladder along the +X and -X directions (as seen in MagicaVoxel, but then can be rotated arbitrarily in game).
+* `movable`: (int) If non-zero, object can be moved with gloves of equivalent level. Zero means the object cannot be moved
 * `explode`: (object) e.g. `{ force: 1.0, max_material: 3 }`.
 * `sequence_mode`: (int) when a file is not a `multi_` file but does contain multiple objects, this flags specifies what that means:
     * `0` (default): this is an animation. should be 2..4 objects of the same size.
@@ -75,6 +88,7 @@ Here are all the fields you can specify:
   ```
     {
       open_model: string,         // When container is emptied, which model to replace it with.
+      closed_model: string,       // When placing an object in an empty container, which model to replace the container with.
       model_offset_nx: int = 0,   // Model offset, specified in the same way as in `repair_meta` above.
       model_offset_ny: int = 0,
       model_offset_nz: int = 0,
@@ -82,6 +96,8 @@ Here are all the fields you can specify:
       model_offset_py: int = 0,
     }
   ```
+
+* `default_tag`: (string) if set, this object will be tagged with the given tag, even when placed in the game.
 
 * `workbench`: (string) one of `player` `wood` `stone` `iron` `smelter` `stove` `campfire` `magic`.
   This determines the workbench the item will be crafted on if turned into a blueprint.
