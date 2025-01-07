@@ -48,6 +48,7 @@ Here are all the fields you can specify:
 * `sub`: allows you to specify metadata for `multi_` .vox files. Each element of this list corresponds to one sub element of the file, and you specify the `sub_name` property for each to see which you are talking about. See `mats/building/mult_props.json` for an example. Any property not set in this sub metadata will be "inherited" from the parent, so you can still set properties just once for the whole file, and optionally override them in the sub.
 * `fpp` and `muzzlefpp`: See any of the weapon models for an example.
 * `behavior`: The default behavior when this object is triggered. It must have `object_type` of `trigger_dst` or `trigger_src_dst` for this to have any effect.
+* `num_slots`: if this thing is a container, its number of slots. By default, this is 0, which means the player can take items out but not put them back in.
 * `move_sound`: Sound played when this object is moved between inventory/containers.
 * `use_sound`: Sound played when this object is used.
 * `impact_sound`: Sound played when object is shot with a gun. Only used for materials.
