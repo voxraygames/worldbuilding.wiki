@@ -5,6 +5,8 @@ You typically do NOT need to know or read all of these topics to make things in 
 
 We like to be open and share what are essentially internal technical docs, so don't worry if you find something that you don't understand what it is for :)
 
+[[Voxile's first ever world building competition ‐ with prizes!]]
+
 ## Level Design
 * General editor intro [Editor doc](https://docs.google.com/document/d/1co2AFVdwy7VhKhUhGIwxOea_dHQM1h_cZtWNXWf2ks8/edit#heading=h.lfnnqlbxlyqh) (to be moved to wiki!)
 * [[World Building Style Guide]]
