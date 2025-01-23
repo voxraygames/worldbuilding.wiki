@@ -1,0 +1,418 @@
+## Table of Contents
+
+### Conditions
+- [CountItem](#countitem)
+- [CountItemInRegion](#countiteminregion)
+- [CountItemInRegionByName](#countiteminregionbyname)
+- [DayTimeHour](#daytimehour)
+- [FaliureDescription](#faliuredescription)
+- [ObjectState](#objectstate)
+- [PlayerNearby](#playernearby)
+- [RND](#rnd)
+- [RequireItem](#requireitem)
+- [RequireTrigger](#requiretrigger)
+- [RequireWorldChange](#requireworldchange)
+- [Int 0](#int-0)
+- [False](#false)
+- [True](#true)
+- [And](#and)
+- [If](#if)
+- [Get](#get)
+- [Compare](#compare)
+***
+### Effects
+- Activate
+- ActivateAgain
+- ActivateAgainUnlocked
+- ActivateNext
+- EndLevel
+- EntityDespawn
+- EntitySpawn
+- ForceDialog
+- GiveItem
+- GiveXP
+- InvisibleGroupSpawn
+- MusicPlayLoop
+- MusicPlayStinger
+- MusicStopLoop
+- NPCAnim
+- NPCSetFriendly
+- ObjectChangeModel
+- ObjectExplode
+- ObjectRotate
+- ObjectRotateTo
+- ObjectSlide
+- ObjectSwapModel
+- ObjectSwapModelTo
+- PlatformGoTo
+- PlatformNext
+- PlatformPrev
+- SetDayTime
+- SetFogDistance
+- TeleportPlayer
+- Trigger
+- TriggerCancel
+- TriggerDelayed
+***
+- Print
+- Block
+- If
+- Nothing
+- Set
+- Get
+- Increment
+
+## Conditions
+
+# `CountItem`
+
+![image](https://github.com/user-attachments/assets/57b7a82d-c39a-4ca1-9e68-478075ff22b4)
+
+* Description  
+Counts items at given locations.
+* Functionality
+  - `Amount`  
+Set how many items should be counted.
+  - `Wear`  
+Set the wear of the counted item.
+  - `Level`  
+Set the level of the counted item.
+  - `Reset`  
+Set item parameters to default.
+  - `Replace Item`  
+Select a different item to be counted.
+  - `Where`  
+Select where the item should be present in order to be counted.
+    - Inventory  
+Item should be in the player's inventory to be counted.
+    - World  
+Item should be placed in the world to be counted.
+    - Container  
+Item should be placed in a container (i.e. dropped) to be counted.
+    - Crafted  
+Item should **have been** crafted to be counted.
+    - Destroyed  
+Item should **have been** destroyed to be counted.
+    - Obtained  
+Item should **have been** in the player's inventory (presently or otherwise) to be counted.
+
+**N.B.** - Everything between the `Reset` button and `Replace Item` is item-dependent, and allows you to count only items that possess certain stats.
+
+* Use cases
+  - Checking if the player has collected a crop of tomatoes.
+  - Checking if the player has built/destroyed a radio antenna.
+  - Checking if the player has ever crafted a forbidden item.
+
+[Back to top](#table-of-contents)
+
+# `CountItemInRegion`
+
+![image](https://github.com/user-attachments/assets/df79699b-ddf6-4f9a-bf20-22525e59e977)
+
+* Description  
+Counts items in a given region.
+* Functionality
+  - `Amount`  
+Set how many items should be counted.
+  - `Wear`  
+Set the wear of the counted item(s).
+  - `Level`  
+Set the level of the counted item(s).
+  - `Reset`  
+Set item(s) parameters to default.
+  - `Replace Item`  
+Select a different item(s) to be counted.
+  - `RegionTag`  
+The tag of the region the item should be placed in to be counted.
+
+**N.B.** - Everything between the `Reset` button and `Replace Item` is item-dependent, and allows you to count only items that possess certain stats.
+
+* Use cases
+  - Checking if the player has placed a bed in the bedroom, and a bath in the bathroom.
+  - Checking if the player has destroyed Mr Whiff's car.
+  - Checking where, in the library, the player hid the tome of ancient knowledge.
+
+[Back to top](#table-of-contents)
+
+# `CountItemInRegionByName`
+
+![image](https://github.com/user-attachments/assets/34ad6bbd-2ce6-493d-935f-8e390bf6c93f)
+
+* Description  
+Counts items, by name, in a given region. Useful if you have lots of 'types' of equally valid items.
+* Functionality
+  - `Name`  
+What text should be present in the names of the item(s)
+  - `RegionTag`  
+The tag of the region the item should be placed in to be counted.
+
+* Use cases
+  - Checking if the player has placed any kind of chair in the dining room.
+  - Checking if the player has built a door in the doorway.
+  - Checking if the player has destroyed all of the dirt on Mr Whiff's driveway.
+
+[Back to top](#table-of-contents)
+
+# `DayTimeHour`
+
+![image](https://github.com/user-attachments/assets/f0d0140d-12d9-4392-9462-2d247f4f5703)
+
+* Description  
+**For use with the [Compare](#compare) function.** Returns the current time of day from 0 - 23. Useful if you want something to happen at a certain time of day.
+
+* Use cases
+  - Giving the player XP for surviving for a day.
+  - Making a shop open at 9am and close at 5pm.
+  - Making Mr Whiff walk around the level at certain times of day.
+
+[Back to top](#table-of-contents)
+
+# `FaliureDescription`
+
+![image](https://github.com/user-attachments/assets/6f41f79c-fcf2-481b-b01b-fbc0a357c7c3)
+
+* Description  
+Provides additional context to the quest log.
+
+![image](https://github.com/user-attachments/assets/2b2af220-b71e-4b0b-a594-65f131e4d267)
+
+See how `FaliureDescription` tells the player what they specifically need to do (left), compared to the default quest log (right).  
+To add it to your condition, click the `Op` button next to your current condition and select `FaliureDescription`.
+
+* Functionality
+  - `Message`  
+The text that will appear next to the quest objective in the quest log.
+
+* Use cases
+  - Giving the player more specific instructions in the quest log.
+  - Hiding the true nature of your quest from the player.
+
+[Back to top](#table-of-contents)
+
+# `ObjectState`
+
+[Back to top](#table-of-contents)
+
+# `PlayerNearby`
+ 
+![image](https://github.com/user-attachments/assets/130eb2ab-b6bb-4f19-a16e-40adc2391547)
+
+* Description
+Checks for the player's distance to the NPC in blocks. Best paired with the `ForceDialog` effect and `Initiate By` `Conditions Satisfied Anywhere` to have the NPC initiate dialogue on the player's behalf.
+
+* Functionality
+  - `Within Distance`  
+The distance (in blocks) the player must be from the NPC.
+
+* Use cases
+  - Making an automated security system where the player trips an alarm.
+  - Having Mr Whiff surprise the player by leaping out from behind a bin.
+
+[Back to top](#table-of-contents)
+
+# `RND`
+
+![image](https://github.com/user-attachments/assets/1006b85c-186a-41dc-ae5e-1d5845b68b63)
+
+* Description  
+Short for 'random' the `RND` function generates a random number in a given range.
+
+* Functionality
+  - `Range`  
+The maximum value the random number could be.
+
+* Use cases
+  - Adding an element of randomness to a procedural quest.
+  - Making something happen at a random time of day.
+
+[Back to top](#table-of-contents)
+
+# `RequireItem`
+
+![image](https://github.com/user-attachments/assets/66188d5c-286f-4935-a370-4843830682a4)
+
+* Description  
+Checks for the presence of certain items at a given location.
+
+* Functionality
+  - `Amount`  
+Set how many item(s) should be counted.
+  - `Wear`  
+Set the wear of the counted item(s).
+  - `Level`  
+Set the level of the counted item(s)
+  - `Reset`  
+Set item parameters to default.
+  - `Replace Item`  
+Select a different item to be counted.
+  - `Where`  
+Select where the item(s) should be present in order to be counted.
+    - Inventory  
+Item(s) should be in the player's inventory to be counted.
+    - World  
+Item(s) should be placed in the world to be counted.
+    - Container  
+Item(s) should be placed in a container (i.e. dropped) to be counted.
+    - Crafted  
+Item(s) should have been crafted to be counted.
+    - Destroyed  
+Item(s) should have been destroyed to be counted.
+    - Obtained  
+Item(s) should have been in the player's inventory (presently or otherwise) to be counted.
+  - `Keep`  
+Toggle whether the item should be consumed by the quest giver, or if the player is allowed to keep the quest item(s).
+
+**N.B.** - Everything between the `Reset` button and `Replace Item` is item-dependent, and allows you to count only items that possess certain stats.
+
+* Use cases
+  - Checking if the player has collected the mail from the post office.
+  - Checking if the player has dropped the money at the pick up location.
+
+[Back to top](#table-of-contents)
+
+# `RequireTrigger`
+
+![image](https://github.com/user-attachments/assets/e531b355-bba5-4437-9f7a-ad32f7ded0d9)
+
+* Description
+Checks that a trigger has been activated a given number of times.
+
+* Functionality
+  - `Tag`  
+The trigger tag that should be checked for.
+  - `Count`  
+How many times should the trigger need to be activated.
+
+* Use cases
+  - Checking if the player went snooping from their hotel room in the night.
+  - Checking that the player has closed the gate that prevents the dog from escaping.
+
+[Back to top](#table-of-contents)
+
+# `RequireWorldChange`
+
+![image](https://github.com/user-attachments/assets/bc2e6104-0ca3-4dfe-ad04-05b29b6ef8c3)
+
+* Description
+Checks that a given world change has occurred.
+
+* Functionality
+  - `Change`  
+The change that the condition should check for.
+    - `Kill all monsters`  
+Kill all monsters tagged with the ID of the action prior to this one (the '[setter](The-Action-Editor-‐-Making-Quests#setters-and-checkers)').
+
+* Use cases
+  - Checking if the player has killed enough Oozes to be let into the 'Ooze Slayers' Club'.
+  - Ensuring that a hit has been successfully carried out on a given NPC.
+
+[Back to top](#table-of-contents)
+
+# `Int 0`
+
+![image](https://github.com/user-attachments/assets/ca6f478b-deb7-47f2-aac1-f5fbd1b9f781)
+
+* Description
+  - The default integer value assigned to certain operations. You will likely never need to select this directly.
+
+[Back to top](#table-of-contents)
+
+# `False`
+
+![image](https://github.com/user-attachments/assets/ca6f478b-deb7-47f2-aac1-f5fbd1b9f781)
+
+* Description
+  - An integer value set to `0`. Outside of testing, you will likely never need to set this directly.
+
+[Back to top](#table-of-contents)
+
+# `True`
+
+![image](https://github.com/user-attachments/assets/7e8be88d-ca85-41fb-b0d5-542223a2924a)
+
+* Description
+  - An integer value set to `1`. Outside of testing, you will likely never need to set this directly.
+
+[Back to top](#table-of-contents)
+
+# `And`
+
+![image](https://github.com/user-attachments/assets/e03bbaa6-72d9-46ba-96d2-04d94db18197)
+
+* Description
+  - Used to append one operation onto another.
+
+* Functionality
+  - `Condition`  
+The condition to be added to the initial operation. For example...
+
+[Back to top](#table-of-contents)
+
+# `If`
+
+![image](https://github.com/user-attachments/assets/a2c63f8d-5292-40a1-8308-1cbbefa52aee)
+
+* Description
+  - Used to select one of two possible operations based on a 0-1 int.
+
+* Functionality
+  - `Condition`  
+The integer which should be checked.
+  - `Then`  
+The operation which will complete the `Condition` int is equal to 1.
+  - `Else`  
+The operation which will complete the `Condition` int is equal to 0.
+
+* Use cases
+  - Making a player collect either _pistol bullets_ or _rifle bullets_, based on the weapon they chose earlier.
+  - Making a player kill either Oozes or Birds, based on whether or not they sided with the Birdwatcher's Society.
+
+[Back to top](#table-of-contents)
+
+# `Get`
+
+![image](https://github.com/user-attachments/assets/071de334-067f-4e47-8853-86ca0ca6ecb5)
+
+* Descriptions
+  - Gets a reference to a global variable (set by using the `+` button under the `Globals` tab in the action editor).
+
+* Functionality
+  - `Global`  
+The name of the global variable which should be checked.
+
+* Use cases
+  - Getting a reference for how many quests the player has completed for the mayor.
+  - Getting a reference for how much money the player has spent at the gunsmith.
+
+[Back to top](#table-of-contents)
+
+# Compare
+
+![image](https://github.com/user-attachments/assets/9d3adbca-4afc-48b3-93dd-446c57c9fb74)
+
+* Descriptions
+  - Compares one global variable against another, only executing when a given equality is reached.
+
+* Functionality
+  - `Left`  
+The equality which should be reached for the condition to activate.
+    - `Equal`  
+Left and right are exactly the same value.
+    - `NotEqual`  
+Left and right are not of equal value.
+    - `LessThan`  
+Left is of lower value than right.
+    - `LessThanOrEqual`  
+Left is of equal or lower value than right.
+    - `GreaterThan`  
+Left is of greater value than right.
+    - `GreaterThanOrEqual`  
+Left is of equal or greater value than right.
+  - `Right`
+One of the global values you are comparing.
+  - `Left`
+One of the global values you are comparing.
+
+* Use cases
+  - Seeing if the player has helped enough townsfolk to be granted an audience with the mayor.
+  - Seeing if the player has eaten all of the rations in the bunker.
