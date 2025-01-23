@@ -32,13 +32,13 @@ In this tutorial, let's look at how we can create an interactable NPC with a han
 
 First, let's navigate to `LOAD | ENTITIES` and select `npcs/multi_npc:head`.
 
-![image](https://github.com/user-attachments/assets/65271bd6-a50c-4c37-9c9f-99db7e7b7411)
+![image](https://github.com/user-attachments/assets/eeb5fba3-149f-4d6a-ad9b-343b6fab38a8)
 
 ## 2. Tag the NPC
 
 With the `properties` tool selected on your hotbar (the blue cog), click on your new NPC. This is a complex looking menu, but don't worry, we only need the `Host ID` box near the bottom. Type a sensible name for your NPC here; I've called mine `npc_sam`.
 
-![image](https://github.com/user-attachments/assets/94898b58-9e29-4f35-a0cb-bf4ff73bbe81)
+![image](https://github.com/user-attachments/assets/c3e2c3a2-a093-4d36-9488-575a125a1009)
 
 ## 3. Create a new action template
 
@@ -46,7 +46,7 @@ In the `ACTIONS` tab, select `Add Template | Empty` to create a new action templ
 
 In `Host ID`, type (or copy) the tag of your NPC (so I will type npc_sam). In `Name`, type the player-facing name of your NPC (this will show whenever the player interacts with your NPC).
 
-![image](https://github.com/user-attachments/assets/e20018b9-6afb-4829-8263-46d1094301bf)
+![image](https://github.com/user-attachments/assets/97ad1266-b483-4902-ae28-1b61b6c8cf55)
 
 Additionally, `Welcome Text` is the line of dialogue your NPC opens with when they first meet the player. `Welcome Back` should contain generic dialogue executed when the player speaks to the NPC in the middle of performing a quest objective (something along the lines of "_Hurry up and finish my quest!_"). Don't worry about these two just yet.
 
@@ -61,13 +61,13 @@ For a player to be able to talk to your NPC, they must have something to say! Cl
 
 In `Prompt`, write a simple greeting the player can give the NPC. In `Response`, write a greeting back.
 
-![image](https://github.com/user-attachments/assets/4e209891-055e-4fd4-bb39-048161110736)
+![image](https://github.com/user-attachments/assets/6f5f6ce0-17d0-4462-92a8-066df8d49c40)
 
 ## 5. Test your NPC
 
 Press F10 to hop in editor and see if it all works. You should be able to interact with and greet your new NPC!
 
-![image](https://github.com/user-attachments/assets/5186203a-0731-430a-8da6-632c2d02b18f)
+![image](https://github.com/user-attachments/assets/4d60a515-e50a-4e2d-8d09-d8f9c4f769c9)
 
 [Back to top](#table-of-contents)
 
@@ -92,35 +92,35 @@ Any old bozo can make a quest about killing something or blowing something up, l
 
 Add a new action, which will be our _'setter'_. You may notice in the `Effects` box of our first action that `Activate Next` has appeared. This is automatic and means that the '_effect_' of completing the first action is to activate the subsequent action in the list. Right now, this is what we want.
 
-![image](https://github.com/user-attachments/assets/9a3886c2-7353-4748-b92c-85147100434a)
+![image](https://github.com/user-attachments/assets/9263b6ed-00ba-42bf-8311-2a0e177a6732)
 
 In `Prompt` have your player ask for a quest. In `Response` say that your NPC wants an item to be build in the world. I have opted for a chair. Write a name for your quest in the `Summary` box, which will display in the player's quest log.
 
-![image](https://github.com/user-attachments/assets/8d8e6232-2897-4ee4-9d32-da5689229147)
+![image](https://github.com/user-attachments/assets/5af3afea-9982-4119-b9f3-60eb463cccda)
 
 ### 2. Create the [_'checker'_](#setters-and-checkers)
 
 Add your second action, which will be our _'checker'_. In `Prompt`, announce that the player has built/placed the item. In `Response`, have the NPC remark on this.  If it doesn't matter where in the world the object is placed, select the condition `RequireItem` in `Conditions`. Click `Replace Item` and use the search feature to select your quest object (make sure it can actually be placed in the world). Make sure that the `Where` option is set to `World`. You may disregard step 3.
 
-![image](https://github.com/user-attachments/assets/b400b436-a696-406c-903c-c753fb84760c)
+![image](https://github.com/user-attachments/assets/6e31cef2-4fdd-4d6d-b311-88885514cc48)
 
 If you would like to designate a specific location for your object, use the condition `CountItemInRegion` in `Conditions`. Use the `Replace Item` button to find your quest item and type a sensible name for your region in the `RegionTag` box. I have called mine 'reg_chair'.
 
-![image](https://github.com/user-attachments/assets/97767017-b65a-40af-bf45-86e6f9c7ead3)
+![image](https://github.com/user-attachments/assets/89b0dd61-8787-4021-9635-bcba5b2e7a66)
 
 ### 3. Make the region
 
 Build an area for your object to go. Next, using the `GroupSelect` tool on your hotbar (the colored cubes in the box), make a selection including all the space inside your quest area. I find the best way to do this is to hold shift and click on opposing corners. This draws a selection cube covering the entire area.
 
-![image](https://github.com/user-attachments/assets/178ededf-c6e7-43d2-af7a-0db2d0d06573)
+![image](https://github.com/user-attachments/assets/e5ae44e4-bc08-43de-a92c-f404a2f22fe1)
 
 Navigate to the `FIND | REGIONS` tab and click `New Trigger Region`.
 
-![image](https://github.com/user-attachments/assets/a158b46f-d565-4423-bbd3-a7b79b96546b)
+![image](https://github.com/user-attachments/assets/56ed0e98-73af-4749-b1cd-389385542ed7)
 
 This will take you to the `PROPERTIES` tab of our new region. Type the region tag designated in the quest action in step 2 into the `Tag` box.
 
-![image](https://github.com/user-attachments/assets/5d38911a-9d42-4bee-9e82-62053ff1bf5c)
+![image](https://github.com/user-attachments/assets/13bfb130-7143-48ca-bf8b-20686f8dcbba)
 
 ### 4. Test your quest
 Press F10 to play your level, talk to your NPC and see if you can live out the fantasy of building furniture for someone (note you may need to reset the NPC quest state in the `PROPERTIES` tab of your NPC).
@@ -137,23 +137,23 @@ Sometimes you've just gotta make your brutal mark on the world. Let's destroy so
 
 Add a new action, which will be our _'setter'_. You may notice in the `Effects` box of our first action that `Activate Next` has appeared. This is automatic and means that the '_effect_' of completing the first action is to activate the subsequent action in the list. Right now, this is what we want.
 
-![image](https://github.com/user-attachments/assets/9a3886c2-7353-4748-b92c-85147100434a)
+![image](https://github.com/user-attachments/assets/a321e8e6-c5f3-4e90-92c6-b26b5fad2b58)
 
 In `Prompt` have your player ask for a quest. In `Response` say that your NPC wants something destroyed. I've used a wooden crate for this - because what's a video game without wooden crates?
 
-![image](https://github.com/user-attachments/assets/ff3e2af3-e278-4143-9f41-87f98be4b0e3)
+![image](https://github.com/user-attachments/assets/71697ac8-260a-4884-a4de-d8f430c03112)
 
 ### 2. Create the [_'checker'_](#setters-and-checkers)
 
 Add your second action, which will be our _'checker'_. In `Prompt`, have the player say that the object has been destroyed. In `Response`, have the NPC confirm this fact. Add a condition by clicking the small `+` icon in the `Conditions` box and select `RequireItem`. Use the `Replace Item` button to search for your quest object and select it. Change the `Where` setting to `Destroyed`.
 
-![image](https://github.com/user-attachments/assets/4c67ace3-6687-4fcb-a799-881e3931f6ae)
+![image](https://github.com/user-attachments/assets/6fc892b0-5e9b-477f-96ef-ee550442e4bf)
 
 ### 3. Place your quest object.
 
 Using the `LOAD` or `INVENTORY` tab, find your quest object and place it in the world.
 
-![image](https://github.com/user-attachments/assets/3d676ca9-370f-47ea-8730-6064dc1959cc)
+![image](https://github.com/user-attachments/assets/93982db9-30bb-4454-8ab7-e27c0043c29c)
 
 ### 5. Test your quest
 
@@ -171,7 +171,7 @@ Words. Sometimes they good, sometimes they not good - but they always important.
 
 Add a new action to the template and, in `Prompt`, have the player ask for a quest. In `Response`, have your NPC tell the player to talk to someone else. Write the quest objective in `Summary`.
 
-![image](https://github.com/user-attachments/assets/1a3872b7-c5d5-47f6-86b8-39b06b406f95)
+![image](https://github.com/user-attachments/assets/06cc4a61-411c-4efa-9d9b-dc5de39a0e32)
 
 You may notice in the `Effects` box of our first action that `Activate Next` has appeared. This is automatic and means that the '_effect_' of completing the first action is to activate the subsequent action in the list. Right now, this is what we want.
 
@@ -179,7 +179,7 @@ You may notice in the `Effects` box of our first action that `Activate Next` has
 
 Add a second action and in `Prompt` have the player tell the NPC that the other character has been spoken to. Write your NPC's reply in `Response`. Click the `+` icon in the `Effects` box and select `Give XP`. It's usually a good idea to make sure that the player receives some XP for finishing a quest.
 
-![image](https://github.com/user-attachments/assets/89f22f8c-f58c-42f9-92a7-20595f1b236c)
+![image](https://github.com/user-attachments/assets/e836911c-6e69-4680-ab0a-525981c60eda)
 
 **Make sure** that the preceding action does **not** automatically generate the effect `ActivateNext`. We want to activate this action when the player has spoken to the quest NPC. If it has, click the `Op` button and then the `-` button at the top of the list to delete the effect.
 
@@ -195,13 +195,13 @@ Make another NPC and attach an action template to them. If you have forgotten ho
 4. Click on the `+` icon in `Effects` and add an `Activate` effect. Paste the `Action ID` of your first NPC's 'checker'. This will activate it and allow the quest to be completable.  
 5. Lastly, under `Activation`, make sure that `Activated at NPC spawn` is unchecked. This will ensure that this dialogue will only be available **after** the player initiates the quest.
 
-![image](https://github.com/user-attachments/assets/2b20f650-651c-4d17-ab56-1e8441b1d0cc)
+![image](https://github.com/user-attachments/assets/aa3ff2f1-c8bf-4bd9-89d0-9db409596ad1)
 
 ### 4. Activate the quest dialogue
 
 Back in our first NPC's action template, add `Activate` to the `Effects` box in our 'setter'. Paste the `Action ID` of our second NPC's dialogue into the box. This means that the effect of completing this dialogue, is that the dialogue in our **other** character is activated.
 
-![image](https://github.com/user-attachments/assets/7b2062f8-bbf1-413c-9e20-b412e2aa91a8)
+![image](https://github.com/user-attachments/assets/74c36534-e3d6-46de-ba96-08b01ce97add)
 
 ### 5. Test your quest
 
@@ -219,18 +219,18 @@ Let's get our hands dirty! This type of quest will require the player to elimina
 
 Add a new action to the template and, in `Prompt`, have the player ask for a quest. In `Response`, have your NPC tell the player to kill some enemies. Write the quest objective in `Summary`.
 
-![image](https://github.com/user-attachments/assets/4fa95f08-bcf9-4ce9-b34f-4756ae7eb237)
+![image](https://github.com/user-attachments/assets/298800d0-e2e6-4f9f-bfba-ecbe9fe782bb)
 
 You may notice in the `Effects` box of our first action that `Activate Next` has appeared. This is automatic and means that the '_effect_' of completing the first action is to activate the subsequent action in the list. Right now, this is what we want.
 
-![image](https://github.com/user-attachments/assets/737891bb-3414-4fe5-8bf3-23b86ad1245f)
+![image](https://github.com/user-attachments/assets/80cc7af0-a806-4a5f-954b-910d45a6b692)
 
 ### 2. Create the [_'checker'_](#setters-and-checkers)
 
 Add a second action and write what your player will say when the quest is completed in `Prompt`. Write your NPC's reply in `Response`.  
 Add a condition by clicking the small `+` icon in the `Conditions` box and select `RequireWorldChange`. Then set the `Change` to `Kill all monsters`. This will now allow us to check whether certain enemies are still alive.
 
-![image](https://github.com/user-attachments/assets/e1709853-d77f-4801-bde5-4b25571638d0)
+![image](https://github.com/user-attachments/assets/3a2f274a-9805-4f96-a08c-35b9fa26b27e)
 
 ### 3. Add the monsters to your level
 
@@ -239,13 +239,12 @@ We can't kill monsters if we don't have any monsters to begin with. Navigate to 
 I have also placed them in a small room so they cannot see me when I am speaking to Sam.  
 _N.B. If you wish to have the enemies only spawn in after the quest is initiated, please consult the relevant chapter in [The Action Editor: Advanced Applications](foo)._
 
-![image](https://github.com/user-attachments/assets/c5e7ad1d-f545-450b-820d-dbe6e06371ee)
-
+![image](https://github.com/user-attachments/assets/9df1f8d3-d4d5-45b8-bb91-4e08d18374d5)
 ### 4. Tag the enemies
 
 In order to make these enemies quest relevant, we need to tag them with the `Action ID` of the _'setter'_. This will ensure that the quest (and quest log) will track them appropriately. Paste this into the `Action ID` box of each relevant enemy.
 
-![image](https://github.com/user-attachments/assets/84c2252c-d90a-43ac-ac5d-0a14efcce0bc)![image](https://github.com/user-attachments/assets/8b02a6ce-73f8-4d3a-9c4c-9ca2f79da620)
+![image](https://github.com/user-attachments/assets/c5bdbc53-3920-4c1e-970d-c442e81191d7)![image](https://github.com/user-attachments/assets/1945af88-720d-4065-930e-d1f13de1328a)
 
 ### 5. Test your quest
 
@@ -263,17 +262,17 @@ It's a big world out there. Well, medium-sized - but still packed with secrets t
 
 Add a new action to the template and, in `Prompt`, have the player ask for a quest. In `Response`, have your NPC tell the player to visit a location. Write the quest objective in `Summary`.
 
-![image](https://github.com/user-attachments/assets/5d848fe4-c2c9-4832-8dd8-0da53f09b7f1)
+![image](https://github.com/user-attachments/assets/3052a2c5-4d54-4df7-badb-097a729c034b)
 
 You may notice in the `Effects` box of our first action that `Activate Next` has appeared. This is automatic and means that the '_effect_' of completing the first action is to activate the subsequent action in the list. Right now, this is what we want.
 
-![image](https://github.com/user-attachments/assets/737891bb-3414-4fe5-8bf3-23b86ad1245f)
+![image](https://github.com/user-attachments/assets/a8dccd03-3fc3-4e65-8d9d-c880339da639)
 
 ### 2. Create the [_'checker'_](#setters-and-checkers)
 
 Add a second action and write what your player will say when the quest is completed in `Prompt`. Write your NPC's reply in `Response`. Click the `+` icon in the `Effects` box and select `Give XP`. It's usually a good idea to make sure that the player receives some XP for finishing a quest.
 
-![image](https://github.com/user-attachments/assets/71462e0c-bf49-4807-a3b6-3c1025243684)
+![image](https://github.com/user-attachments/assets/0c0394e0-ef3c-4865-b136-c613e01e7bc3)
 
 ### 3. Set the trigger action
 
@@ -281,25 +280,25 @@ This quest will require the use of the `Trigger Host` in the `Action Hosts` list
 Next in the `Effects` tab, click on the `+` button and add the action `Activate`. In `ID`, paste the ID of the 'checker' from earlier. Make sure to uncheck `Activated at Level Start`.  
 The reason we do this is so the quest cannot be completed out of order, and the location will 'wait' to be activated by the quest.
 
-![image](https://github.com/user-attachments/assets/b2a41ad2-138a-4472-b40e-f4d94a24f365)
+![image](https://github.com/user-attachments/assets/94762217-4c82-4c1d-b7e7-064d15dab937)
 
 Back in the 'checker' we made earlier, add a condition by clicking on the `+` button in the `Conditions` box and select `RequireTrigger`. in `Tag`, paste the tag of the Trigger Host action, and set the count to 1. This action now requires the location to be visited exactly once before this dialogue becomes available.
 
-![image](https://github.com/user-attachments/assets/4cb9cdb1-2293-48be-b069-9c48ef2b34d1)
+![image](https://github.com/user-attachments/assets/ec12f52e-11ff-4b8a-aa24-62fec6d5e0e3)
 
 ### 4. Build the location
 
 Build the location you will send the player to. Next, using the `GroupSelect` tool on your hotbar (the colored cubes in the box), make a selection including all the space inside your quest area. I find the best way to do this is to hold shift and click on opposing corners. This draws a selection cube covering the entire area.
 
-![image](https://github.com/user-attachments/assets/7bfe8c30-eb99-475d-ad0c-01b64a15f7f8)
+![image](https://github.com/user-attachments/assets/a1703087-180e-4757-b4e9-86b8505d5bb3)
 
 Navigate to the `FIND | REGIONS` tab and click `New Trigger Region`.
 
-![image](https://github.com/user-attachments/assets/05388ff2-e6ce-4775-a978-44f25677a64c)
+![image](https://github.com/user-attachments/assets/724c3343-eea7-47e5-b821-2af5fbb63b6c)
 
 This will take you to the `PROPERTIES` tab of our new region. Type a sensible name in `Tag` (to keep things tidy), and paste the Action ID of the Trigger Host into `Enter Action ID`. This means that when the player 'enters' the region, the trigger will activate and allow the quest to be completed.
 
-![image](https://github.com/user-attachments/assets/dc137b15-4a0a-4496-8be8-8b6439f55bc0)
+![image](https://github.com/user-attachments/assets/5efded05-5810-4950-90bf-c278652d2602)
 
 ### 5. Test your quest
 
@@ -317,19 +316,19 @@ A staple of video-games since the 1990s, the humble fetch quest is the backbone 
 
 Add a new action, which will be our _'setter'_. You may notice in the `Effects` box of our first action that `Activate Next` has appeared. This is automatic and means that the '_effect_' of completing the first action is to activate the subsequent action in the list. Right now, this is what we want.
 
-![image](https://github.com/user-attachments/assets/737891bb-3414-4fe5-8bf3-23b86ad1245f)
+![image](https://github.com/user-attachments/assets/c8b9fdc1-5896-4bfd-8eaa-5411c38ad8fd)
 
 In `Prompt` have your player ask for a quest. In `Response` say that your NPC needs an in-game item of your own choosing. I have chosen Sausage Pizza because I am hungry as I write this tutorial. Write a name for your quest in the `Summary` box, which will display in the player's quest log.
 
-![image](https://github.com/user-attachments/assets/4461c400-5f47-4e4d-bde3-655fbc406e56)
+![image](https://github.com/user-attachments/assets/a9dcf3c8-dc28-49f0-a9e4-afb4bc4a1a85)
 
 ### 2. Create the [_'checker'_](#setters-and-checkers)
 
 Add your second action, which will be our _'checker'_. In `Prompt`, announce that the player has found the item. In `Response`, have the NPC remark on this.
 
-Now in the box labelled `Conditions`, click the small `+` icon and find `RequireItem` from the dropdown list. This will bring up the scripting to allow you to require a specific item to continue. Please visit [The Action Editor: Conditions and Effects](foo) for more information on how this condition works. For now, click `Replace Item` and either select your item from the list, or search for it by clicking `Search…`.
+Now in the box labelled `Conditions`, click the small `+` icon and find `RequireItem` from the dropdown list. This will bring up the scripting to allow you to require a specific item to continue. Click `Replace Item` and either select your item from the list, or search for it by clicking `Search…`.
 
-![image](https://github.com/user-attachments/assets/c5f9d973-4e1e-4ee1-8daa-bd83d2526c16)
+![image](https://github.com/user-attachments/assets/9463e84f-3c1a-42d7-9684-3f0738d3f400)
 
 ### 3. Add the quest item
 
@@ -337,14 +336,11 @@ For this quest to be completable, we need an instance of the quest item for the 
 
 Select the `LOAD` tab and type '_chest_' into the search box. Select `wood_4_chest_small_basic` and place it in the world. Then, using the `Properties` tool, select the chest, click `Add Item…`, and add your quest item to the chest.
 
-![image](https://github.com/user-attachments/assets/77f0a6a9-02ae-4088-a556-896cbdf277f3)
-
+![image](https://github.com/user-attachments/assets/75ebcef3-e18a-4403-919e-57be9fb7981b)
 
 ### 4. Test your quest
 
 Now press F10, and play your thrilling new fetch quest! (note you may need to reset the NPC quest state in the `PROPERTIES` tab of your NPC).
-
-![image](https://github.com/user-attachments/assets/37f1eb7e-1a15-4fd3-89b2-b7c8dcdedceb)
 
 [Back to top](#table-of-contents)
 
@@ -358,31 +354,31 @@ The follow quest gets a bad rap, but when used sparingly - they can really adher
 
 Add a new action, which will be our _'setter'_. You may notice in the `Effects` box of our first action that `Activate Next` has appeared. This is automatic and means that the '_effect_' of completing the first action is to activate the subsequent action in the list. Right now, this is what we want.
 
-![image](https://github.com/user-attachments/assets/9a3886c2-7353-4748-b92c-85147100434a)
+![image](https://github.com/user-attachments/assets/7036ae1d-659b-47d3-840d-58c15bcc8f6e)
 
 In `Prompt` have your player ask for a quest. In `Response` say that your NPC wants to take you somewhere. Type your quest objective into `Summary`. In `Effects`, add the effect `NPCAnim` and select the anim `Lead Player to Marker`.
 
-![image](https://github.com/user-attachments/assets/22336234-ecb8-467b-a609-c08421be8ca9)
+![image](https://github.com/user-attachments/assets/6166f8a2-8837-4554-bc96-2efc4fbdf087)
 
 ### 2. Create the [_'checker'_](#setters-and-checkers)
 
 Add a second action and have the player remark on their new location.  Click the `+` icon in the `Effects` box and select `Give XP`. It's usually a good idea to make sure that the player receives some XP for finishing a quest.
 
-![image](https://github.com/user-attachments/assets/58c4505a-037b-4a3d-a6cf-eb0750111df0)
+![image](https://github.com/user-attachments/assets/e910b3e4-11d1-4a51-8e19-a056f7ca63de)
 
 ### 3. Build the quest location
 
 Now we need somewhere to go! I've built a small house to show the player.
 
-![image](https://github.com/user-attachments/assets/3f82e747-43cc-4d9e-b10b-b79e903dc38d)
+![image](https://github.com/user-attachments/assets/4dfebeac-4300-4ffe-9a71-e9188d7beb9f)
 
 Now, head to the `LOAD | ENTITIES` tab and add a quest marker to your inventory.
 
-![image](https://github.com/user-attachments/assets/ddd4e3b5-25d5-4299-b6b6-ab24833a2596)
+![image](https://github.com/user-attachments/assets/3f429aed-a351-4d8d-9a64-d55cee0350a6)
 
 Place the quest marker on the location you want the NPC to move to. Using the `Properties` tool, select your quest marker and set the `Action ID` to be the same as your 'setter' from before.
 
-![image](https://github.com/user-attachments/assets/81326877-5767-4493-b2c9-b8a1da9711d5)
+![image](https://github.com/user-attachments/assets/51d42910-92b5-44e6-9aff-455573eccfdd)
 
 ### 4. Test your quest
 
