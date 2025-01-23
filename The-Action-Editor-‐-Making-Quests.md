@@ -32,7 +32,7 @@ In this tutorial, let's look at how we can create an interactable NPC with a han
 
 First, let's navigate to `LOAD | ENTITIES` and select `npcs/multi_npc:head`.
 
-![image](https://github.com/user-attachments/assets/eb2693f8-ba89-465d-8ab4-b472d9bea651)
+![image](https://github.com/user-attachments/assets/65271bd6-a50c-4c37-9c9f-99db7e7b7411)
 
 ## 2. Tag the NPC
 
