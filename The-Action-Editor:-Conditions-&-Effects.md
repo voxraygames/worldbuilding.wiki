@@ -21,50 +21,50 @@
 - [Compare](#compare)
 ***
 ### Effects
-- Activate
-- ActivateAgain
-- ActivateAgainUnlocked
-- ActivateNext
-- EndLevel
-- EntityDespawn
-- EntitySpawn
-- ForceDialog
-- GiveItem
-- GiveXP
-- InvisibleGroupSpawn
-- MusicPlayLoop
-- MusicPlayStinger
-- MusicStopLoop
-- NPCAnim
-- NPCSetFriendly
-- ObjectChangeModel
-- ObjectExplode
-- ObjectRotate
-- ObjectRotateTo
-- ObjectSlide
-- ObjectSwapModel
-- ObjectSwapModelTo
-- PlatformGoTo
-- PlatformNext
-- PlatformPrev
-- SetDayTime
-- SetFogDistance
-- TeleportPlayer
-- Trigger
-- TriggerCancel
-- TriggerDelayed
+- [Activate](#activate)
+- [ActivateAgain](#activateagain)
+- [ActivateAgainUnlocked](#activateagainunlocked)
+- [ActivateNext](#activatenext)
+- [EndLevel](#endlevel)
+- [EntityDespawn](#entitydespawn)
+- [EntitySpawn](#entityspawn)
+- [ForceDialog]
+- [GiveItem]
+- [GiveXP]
+- [InvisibleGroupSpawn]
+- [MusicPlayLoop]
+- [MusicPlayStinger]
+- [MusicStopLoop]
+- [NPCAnim]
+- [NPCSetFriendly]
+- [ObjectChangeModel]
+- [ObjectExplode]
+- [ObjectRotate]
+- [ObjectRotateTo]
+- [ObjectSlide]
+- [ObjectSwapModel]
+- [ObjectSwapModelTo]
+- [PlatformGoTo]
+- [PlatformNext]
+- [PlatformPrev]
+- [SetDayTime]
+- [SetFogDistance]
+- [TeleportPlayer]
+- [Trigger]
+- [TriggerCancel]
+- [TriggerDelayed]
+- [Print]
+- [Block]
+- [If]
+- [Nothing]
+- [Set]
+- [Get]
+- [Increment]
 ***
-- Print
-- Block
-- If
-- Nothing
-- Set
-- Get
-- Increment
 
-## Conditions
+# Conditions
 
-# `CountItem`
+## `CountItem`
 
 ![image](https://github.com/user-attachments/assets/57b7a82d-c39a-4ca1-9e68-478075ff22b4)
 
@@ -105,7 +105,7 @@ Item should **have been** in the player's inventory (presently or otherwise) to 
 
 [Back to top](#table-of-contents)
 
-# `CountItemInRegion`
+## `CountItemInRegion`
 
 ![image](https://github.com/user-attachments/assets/df79699b-ddf6-4f9a-bf20-22525e59e977)
 
@@ -134,7 +134,7 @@ The tag of the region the item should be placed in to be counted.
 
 [Back to top](#table-of-contents)
 
-# `CountItemInRegionByName`
+## `CountItemInRegionByName`
 
 ![image](https://github.com/user-attachments/assets/34ad6bbd-2ce6-493d-935f-8e390bf6c93f)
 
@@ -153,7 +153,7 @@ The tag of the region the item should be placed in to be counted.
 
 [Back to top](#table-of-contents)
 
-# `DayTimeHour`
+## `DayTimeHour`
 
 ![image](https://github.com/user-attachments/assets/f0d0140d-12d9-4392-9462-2d247f4f5703)
 
@@ -167,7 +167,7 @@ The tag of the region the item should be placed in to be counted.
 
 [Back to top](#table-of-contents)
 
-# `FaliureDescription`
+## `FaliureDescription`
 
 ![image](https://github.com/user-attachments/assets/6f41f79c-fcf2-481b-b01b-fbc0a357c7c3)
 
@@ -189,11 +189,23 @@ The text that will appear next to the quest objective in the quest log.
 
 [Back to top](#table-of-contents)
 
-# `ObjectState`
+## `ObjectState`
+
+![image](https://github.com/user-attachments/assets/bbe5bf13-5e11-4555-9092-30ea84cf9679)
+
+* Description  
+Used to give custom states to an object (such as a door or chest).
+
+* Functionality
+  - `Tag`  
+The custom tag.
+
+* Use cases
+  - Making a door or chest require a combination lock.
 
 [Back to top](#table-of-contents)
 
-# `PlayerNearby`
+## `PlayerNearby`
  
 ![image](https://github.com/user-attachments/assets/130eb2ab-b6bb-4f19-a16e-40adc2391547)
 
@@ -210,7 +222,7 @@ The distance (in blocks) the player must be from the NPC.
 
 [Back to top](#table-of-contents)
 
-# `RND`
+## `RND`
 
 ![image](https://github.com/user-attachments/assets/1006b85c-186a-41dc-ae5e-1d5845b68b63)
 
@@ -227,7 +239,7 @@ The maximum value the random number could be.
 
 [Back to top](#table-of-contents)
 
-# `RequireItem`
+## `RequireItem`
 
 ![image](https://github.com/user-attachments/assets/66188d5c-286f-4935-a370-4843830682a4)
 
@@ -270,7 +282,7 @@ Toggle whether the item should be consumed by the quest giver, or if the player 
 
 [Back to top](#table-of-contents)
 
-# `RequireTrigger`
+## `RequireTrigger`
 
 ![image](https://github.com/user-attachments/assets/e531b355-bba5-4437-9f7a-ad32f7ded0d9)
 
@@ -289,7 +301,7 @@ How many times should the trigger need to be activated.
 
 [Back to top](#table-of-contents)
 
-# `RequireWorldChange`
+## `RequireWorldChange`
 
 ![image](https://github.com/user-attachments/assets/bc2e6104-0ca3-4dfe-ad04-05b29b6ef8c3)
 
@@ -308,7 +320,7 @@ Kill all monsters tagged with the ID of the action prior to this one (the '[sett
 
 [Back to top](#table-of-contents)
 
-# `Int 0`
+## `Int 0`
 
 ![image](https://github.com/user-attachments/assets/ca6f478b-deb7-47f2-aac1-f5fbd1b9f781)
 
@@ -317,7 +329,7 @@ Kill all monsters tagged with the ID of the action prior to this one (the '[sett
 
 [Back to top](#table-of-contents)
 
-# `False`
+## `False`
 
 ![image](https://github.com/user-attachments/assets/ca6f478b-deb7-47f2-aac1-f5fbd1b9f781)
 
@@ -326,7 +338,7 @@ Kill all monsters tagged with the ID of the action prior to this one (the '[sett
 
 [Back to top](#table-of-contents)
 
-# `True`
+## `True`
 
 ![image](https://github.com/user-attachments/assets/7e8be88d-ca85-41fb-b0d5-542223a2924a)
 
@@ -335,20 +347,23 @@ Kill all monsters tagged with the ID of the action prior to this one (the '[sett
 
 [Back to top](#table-of-contents)
 
-# `And`
+## `And`
 
 ![image](https://github.com/user-attachments/assets/e03bbaa6-72d9-46ba-96d2-04d94db18197)
 
 * Description
-  - Used to append one operation onto another.
+  - Used to append one operation onto another. Though this is technically a condition, it is more commonly used to append conditions to an effect.
 
 * Functionality
   - `Condition`  
-The condition to be added to the initial operation. For example...
+The condition to be added to the initial operation. This should be swapped for custom script.
+
+* Use cases
+  - Adding a series of switched which must be activated before a door will unlock.
 
 [Back to top](#table-of-contents)
 
-# `If`
+## `If`
 
 ![image](https://github.com/user-attachments/assets/a2c63f8d-5292-40a1-8308-1cbbefa52aee)
 
@@ -369,11 +384,11 @@ The operation which will complete the `Condition` int is equal to 0.
 
 [Back to top](#table-of-contents)
 
-# `Get`
+## `Get`
 
 ![image](https://github.com/user-attachments/assets/071de334-067f-4e47-8853-86ca0ca6ecb5)
 
-* Descriptions
+* Description
   - Gets a reference to a global variable (set by using the `+` button under the `Globals` tab in the action editor).
 
 * Functionality
@@ -390,7 +405,7 @@ The name of the global variable which should be checked.
 
 ![image](https://github.com/user-attachments/assets/9d3adbca-4afc-48b3-93dd-446c57c9fb74)
 
-* Descriptions
+* Description
   - Compares one global variable against another, only executing when a given equality is reached.
 
 * Functionality
@@ -416,3 +431,117 @@ One of the global values you are comparing.
 * Use cases
   - Seeing if the player has helped enough townsfolk to be granted an audience with the mayor.
   - Seeing if the player has eaten all of the rations in the bunker.
+
+[Back to top](#table-of-contents)
+***
+
+# Effects
+
+## `Activate`
+
+![image](https://github.com/user-attachments/assets/613dde39-1a72-436b-a249-35f21d0b1b5e)
+
+* Description
+  - Used to reference a given action in your level.
+
+* Functionality
+  - `ID`  
+The ID of the action which should be referenced.
+  - `How`  
+How the referenced action should be affected by this operation.
+    - `On`  
+If the action has not yet been completed, it is activated. If applicable, it is added to the quest log.
+    - `Off`  
+The action is deactivated and, if applicable, is removed from the quest log.
+    - `Again`  
+Even if the action has already been completed, it is activated. If applicable, it is added to the quest log.
+    - `Disable`  
+The action is deactivated and prevented from being activated again.
+    - `Silent`  
+If the action has not yet been completed, it is activated. It is **not** added to the quest log.
+    - `AgainSilent`  
+Even if the action has already been completed, it is activated. It is **not** added to the quest log.
+
+* Use cases
+  - Establishing a multiple-choice answer to a question.
+  - Making the completion of a quest activate a subsequent quest.
+
+[Back to top](#table-of-contents)
+
+## `ActivateAgain`
+
+![image](https://github.com/user-attachments/assets/1d623814-d3d8-4d7e-85c6-cc7ddcd07624)
+
+* Description  
+Used to activate an action, even if it has already been completed.
+
+* Use cases
+  - Making a procedural quest restart after the player completes it.
+  - Getting Stinky Eric to repeat quest-relevant dialogue.
+
+[Back to top](#table-of-contents)
+
+## `ActivateAgainUnlocked`
+
+![image](https://github.com/user-attachments/assets/884eb265-3c07-410d-b03d-d33d61d239fa)
+
+* Description  
+Used to make a 'locked' item (usually a door) permanently unlock and be infinitely repeatable.
+
+* Use cases
+  - Making the second door of a double door also unlock, if the player unlocks one of them.
+  - Making a key card unlock all of the doors in an underground facility.
+
+[Back to top](#table-of-contents)
+
+## `ActivateNext`
+
+![image](https://github.com/user-attachments/assets/8ecde91d-87a0-4c10-b277-cbb598e6ea77)
+
+* Description  
+Used to activate the next action in the list. Added to an action by default if no other conditions are specified.
+
+[Back to top](#table-of-contents)
+
+## `EndLevel`
+
+![image](https://github.com/user-attachments/assets/a2504897-08e3-40cc-9065-56dd6bb02f9b)
+
+* Description  
+Used to end the level. You can designate the subsequent level in the `WORLD` tab under `World Properties`.
+
+[Back to top](#table-of-contents)
+
+## `EntityDespawn`
+
+![image](https://github.com/user-attachments/assets/fefd3c46-0d8b-488e-a04e-cfe7219de0ae)
+
+* Description  
+Used to despawn an entity (usually an NPC).
+
+* Functionality
+  - `Tag`  
+The tag of the entity to despawn.
+
+* Use cases
+  - Make a ghostly NPC disappear as they walk behind a column.
+  - Make finding an NPC more challenging by removing them from the map, only spawning them in when the player gets close.
+
+[Back to top](#table-of-contents)
+
+## `EntitySpawn`
+
+![image](https://github.com/user-attachments/assets/54891fd5-7f75-477e-b061-4a9e9466b410)
+
+* Description  
+Used to spawn, or respawn, an entity (usually an NPC).
+
+* Functionality
+  - `Tag`  
+The tag of the entity to spawn.
+
+* Use cases
+  - Introducing the 'in-law' characters after the player completes the wedding quest.
+  - Spawning in Oozes only at the relevant point in the story.
+
+[Back to top](#table-of-contents)
