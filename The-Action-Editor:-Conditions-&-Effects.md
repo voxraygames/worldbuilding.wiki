@@ -28,31 +28,31 @@
 - [EndLevel](#endlevel)
 - [EntityDespawn](#entitydespawn)
 - [EntitySpawn](#entityspawn)
-- [ForceDialog]
-- [GiveItem]
-- [GiveXP]
-- [InvisibleGroupSpawn]
-- [MusicPlayLoop]
-- [MusicPlayStinger]
-- [MusicStopLoop]
-- [NPCAnim]
-- [NPCSetFriendly]
-- [ObjectChangeModel]
-- [ObjectExplode]
-- [ObjectRotate]
-- [ObjectRotateTo]
-- [ObjectSlide]
-- [ObjectSwapModel]
-- [ObjectSwapModelTo]
-- [PlatformGoTo]
-- [PlatformNext]
-- [PlatformPrev]
-- [SetDayTime]
-- [SetFogDistance]
-- [TeleportPlayer]
-- [Trigger]
-- [TriggerCancel]
-- [TriggerDelayed]
+- [ForceDialog](#forcedialog)
+- [GiveItem](#giveitem)
+- [GiveXP](#givexp)
+- [InvisibleGroupSpawn](#invisiblegroupspawn)
+- [MusicPlayLoop](#musicplayloop)
+- [MusicPlayStinger](#musicplaystinger)
+- [MusicStopLoop](#musicstoploop)
+- [NPCAnim](#npcanim)
+- [NPCSetFriendly](#npcsetfriendly)
+- [ObjectChangeModel](#objectchangemodel)
+- [ObjectExplode](#objectexplode)
+- [ObjectRotate](#objectrotate)
+- [ObjectRotateTo](#objectrotateto)
+- [ObjectSlide](#objectslide)
+- [ObjectSwapModel](#objectswapmodel)
+- [ObjectSwapModelTo](#objectswapmodelto)
+- [PlatformGoTo](#platformgoto)
+- [PlatformNext](#platformnext)
+- [PlatformPrev](#platformprev)
+- [SetDayTime](#setdaytime)
+- [SetFogDistance](#setfogdistance)
+- [TeleportPlayer](#teleportplayer)
+- [Trigger](#trigger)
+- [TriggerCancel](#triggercancel)
+- [TriggerDelayed](#triggerdelayed)
 - [Print]
 - [Block]
 - [If]
@@ -74,27 +74,27 @@ Counts items at given locations.
   - `Amount`  
 Set how many items should be counted.
   - `Wear`  
-Set the wear of the counted item.
+Set the wear of the counted item(s).
   - `Level`  
-Set the level of the counted item.
+Set the level of the counted item(s).
   - `Reset`  
 Set item parameters to default.
   - `Replace Item`  
 Select a different item to be counted.
   - `Where`  
-Select where the item should be present in order to be counted.
+Select where the item(s) should be present in order to be counted.
     - Inventory  
-Item should be in the player's inventory to be counted.
+Item(s) should be in the player's inventory to be counted.
     - World  
-Item should be placed in the world to be counted.
+Item(s) should be placed in the world to be counted.
     - Container  
-Item should be placed in a container (i.e. dropped) to be counted.
+Item(s) should be placed in a container (i.e. dropped) to be counted.
     - Crafted  
-Item should **have been** crafted to be counted.
+Item(s) should **have been** crafted to be counted.
     - Destroyed  
-Item should **have been** destroyed to be counted.
+Item(s) should **have been** destroyed to be counted.
     - Obtained  
-Item should **have been** in the player's inventory (presently or otherwise) to be counted.
+Item(s) should **have been** in the player's inventory (presently or otherwise) to be counted.
 
 **N.B.** - Everything between the `Reset` button and `Replace Item` is item-dependent, and allows you to count only items that possess certain stats.
 
@@ -119,11 +119,11 @@ Set the wear of the counted item(s).
   - `Level`  
 Set the level of the counted item(s).
   - `Reset`  
-Set item(s) parameters to default.
+Set item parameters to default.
   - `Replace Item`  
-Select a different item(s) to be counted.
+Select a different item to be counted.
   - `RegionTag`  
-The tag of the region the item should be placed in to be counted.
+The tag of the region the item(s) should be placed in to be counted.
 
 **N.B.** - Everything between the `Reset` button and `Replace Item` is item-dependent, and allows you to count only items that possess certain stats.
 
@@ -139,10 +139,10 @@ The tag of the region the item should be placed in to be counted.
 ![image](https://github.com/user-attachments/assets/34ad6bbd-2ce6-493d-935f-8e390bf6c93f)
 
 * Description  
-Counts items, by name, in a given region. Useful if you have lots of 'types' of equally valid items.
+Counts an item, by name, in a given region. Useful if you have lots of 'types' of equally valid items.
 * Functionality
   - `Name`  
-What text should be present in the names of the item(s)
+What text should be present in the names of the item.
   - `RegionTag`  
 The tag of the region the item should be placed in to be counted.
 
@@ -209,8 +209,8 @@ The custom tag.
  
 ![image](https://github.com/user-attachments/assets/130eb2ab-b6bb-4f19-a16e-40adc2391547)
 
-* Description
-Checks for the player's distance to the NPC in blocks. Best paired with the `ForceDialog` effect and `Initiate By` `Conditions Satisfied Anywhere` to have the NPC initiate dialogue on the player's behalf.
+* Description  
+Checks for the player's distance to the NPC in blocks. Best paired with the [`ForceDialog`](#forcedialog) effect and `Initiate By` `Conditions Satisfied Anywhere` to have the NPC initiate dialogue on the player's behalf.
 
 * Functionality
   - `Within Distance`  
@@ -286,7 +286,7 @@ Toggle whether the item should be consumed by the quest giver, or if the player 
 
 ![image](https://github.com/user-attachments/assets/e531b355-bba5-4437-9f7a-ad32f7ded0d9)
 
-* Description
+* Description  
 Checks that a trigger has been activated a given number of times.
 
 * Functionality
@@ -305,7 +305,7 @@ How many times should the trigger need to be activated.
 
 ![image](https://github.com/user-attachments/assets/bc2e6104-0ca3-4dfe-ad04-05b29b6ef8c3)
 
-* Description
+* Description  
 Checks that a given world change has occurred.
 
 * Functionality
@@ -324,8 +324,8 @@ Kill all monsters tagged with the ID of the action prior to this one (the '[sett
 
 ![image](https://github.com/user-attachments/assets/ca6f478b-deb7-47f2-aac1-f5fbd1b9f781)
 
-* Description
-  - The default integer value assigned to certain operations. You will likely never need to select this directly.
+* Description  
+The default integer value assigned to certain operations. You will likely never need to select this directly.
 
 [Back to top](#table-of-contents)
 
@@ -333,8 +333,8 @@ Kill all monsters tagged with the ID of the action prior to this one (the '[sett
 
 ![image](https://github.com/user-attachments/assets/ca6f478b-deb7-47f2-aac1-f5fbd1b9f781)
 
-* Description
-  - An integer value set to `0`. Outside of testing, you will likely never need to set this directly.
+* Description  
+An integer value set to `0`. Outside of testing, you will likely never need to set this directly.
 
 [Back to top](#table-of-contents)
 
@@ -342,8 +342,8 @@ Kill all monsters tagged with the ID of the action prior to this one (the '[sett
 
 ![image](https://github.com/user-attachments/assets/7e8be88d-ca85-41fb-b0d5-542223a2924a)
 
-* Description
-  - An integer value set to `1`. Outside of testing, you will likely never need to set this directly.
+* Description  
+An integer value set to `1`. Outside of testing, you will likely never need to set this directly.
 
 [Back to top](#table-of-contents)
 
@@ -351,8 +351,8 @@ Kill all monsters tagged with the ID of the action prior to this one (the '[sett
 
 ![image](https://github.com/user-attachments/assets/e03bbaa6-72d9-46ba-96d2-04d94db18197)
 
-* Description
-  - Used to append one operation onto another. Though this is technically a condition, it is more commonly used to append conditions to an effect.
+* Description  
+Used in the [`If`](#if) operation to append multiple requirements.
 
 * Functionality
   - `Condition`  
@@ -367,8 +367,8 @@ The condition to be added to the initial operation. This should be swapped for c
 
 ![image](https://github.com/user-attachments/assets/a2c63f8d-5292-40a1-8308-1cbbefa52aee)
 
-* Description
-  - Used to select one of two possible operations based on a 0-1 int.
+* Description  
+Used to select one of two possible operations based on a 0-1 int.
 
 * Functionality
   - `Condition`  
@@ -388,8 +388,8 @@ The operation which will complete the `Condition` int is equal to 0.
 
 ![image](https://github.com/user-attachments/assets/071de334-067f-4e47-8853-86ca0ca6ecb5)
 
-* Description
-  - Gets a reference to a global variable (set by using the `+` button under the `Globals` tab in the action editor).
+* Description  
+Gets a reference to a global variable (set by using the `+` button under the `Globals` tab in the action editor).
 
 * Functionality
   - `Global`  
@@ -405,8 +405,8 @@ The name of the global variable which should be checked.
 
 ![image](https://github.com/user-attachments/assets/9d3adbca-4afc-48b3-93dd-446c57c9fb74)
 
-* Description
-  - Compares one global variable against another, only executing when a given equality is reached.
+* Description  
+Compares one global variable against another, only executing when a given equality is reached.
 
 * Functionality
   - `Left`  
@@ -441,8 +441,8 @@ One of the global values you are comparing.
 
 ![image](https://github.com/user-attachments/assets/613dde39-1a72-436b-a249-35f21d0b1b5e)
 
-* Description
-  - Used to reference a given action in your level.
+* Description  
+Used to reference a given action in your level.
 
 * Functionality
   - `ID`  
@@ -543,5 +543,116 @@ The tag of the entity to spawn.
 * Use cases
   - Introducing the 'in-law' characters after the player completes the wedding quest.
   - Spawning in Oozes only at the relevant point in the story.
+
+[Back to top](#table-of-contents)
+
+## `ForceDialog`
+
+![image](https://github.com/user-attachments/assets/94caa153-b40b-4150-88ae-5e446968e269)
+
+* Description  
+Used to force the player into dialogue (usually used in conjunction with [`PlayerNearby`](#playernearby)). Set the `Initiate By` of said action to `Conditions Satisfied Anywhere` to make this work correctly
+
+* Functionality
+  - `Dialog on/off`  
+Toggles the activation of the operation. This should usually be set to true.
+
+* Use cases
+  - Having the player be caught by a security guard.
+  - Having Mr Whiff thank the player as they leave the room.
+
+[Back to top](#table-of-contents)
+
+## `GiveItem`
+
+![image](https://github.com/user-attachments/assets/9966e3ec-fe9e-4505-b9ab-de0bb5df77d6)
+
+* Description  
+Used to give the player an item.
+
+* Functionality
+  - `Amount`  
+Set how many items should be counted.
+  - `Wear`  
+Set the wear of the counted item(s).
+  - `Level`  
+Set the level of the counted item(s).
+  - `Reset`  
+Set item parameters to default.
+  - `Replace Item`  
+Select a different item to be counted.
+
+**N.B.** - Everything between `Reset` and `Replace Item` is item-dependent, and allows you to count only items that possess certain stats.
+
+* Use cases
+  - Paying the player for cleaning Mr Whiff's driveway.
+  - Having the mayor give the player the key to the city, after saving the town.
+
+[Back to top](#table-of-contents)
+
+## `GiveXP`
+
+![image](https://github.com/user-attachments/assets/d02951c9-eda1-4cf7-bcc4-93a1f1a9aa24)
+
+* Description  
+Used to give the player XP points. XP points can be spent on upgrades such as _increased damage_ or _improved carry capacity _after levelling up.
+
+* Functionality
+  - `XP`  
+Select the amount of XP the player should be given.
+
+* Use cases
+  - Giving the player XP after completing a quest.
+
+[Back to top](#table-of-contents)
+
+## `InvisibleGroupSpawn`
+
+![image](https://github.com/user-attachments/assets/b8ee4f16-1f45-4b48-a8c9-592dc1f7b0b9)
+
+* Description  
+Used to spawn a given group in the level, designated as 'invisible'. This is done in the `Group` menu in the tab `FIND | Groups`.
+
+* Functionality
+  - Tag  
+The tag of the given group.
+
+* Use cases
+  - Changing the layout of a room behind the player's back.
+  - Having a wandering trader set up a tent at a certain point in the story.
+
+[Back to top](#table-of-contents)
+
+## `MusicPlayLoop`
+
+![image](https://github.com/user-attachments/assets/89d98c9e-bd17-4b9d-8aed-5ce73844672b)
+
+* Description  
+Plays music indefinitely - or until [`MusicStopLoop`](#musicstoploop).
+
+* Funtionality
+  - `Music`  
+Select the music you would like to loop from this menu.
+
+* Use cases
+  - Attributing kick-ass fight music to your combat encounters.
+  - Giving a sombre ambience to your crypts.
+
+[Back to top](#table-of-contents)
+
+## `MusicPlayStinger`
+
+![image](https://github.com/user-attachments/assets/bd4940ff-8d79-4724-a651-3c3b6029cd81)
+
+* Description  
+Plays a short sting of music.
+
+* Funtionality
+  - `Music`  
+Select the music you would like to play from this menu.
+
+* Use cases
+  - Playing a dramatic sting just as the detective reveals the butler did it.
+  - Create tension as the player snoops around the abandoned factory.
 
 [Back to top](#table-of-contents)
