@@ -22,7 +22,7 @@ We like to be open and share what are essentially internal technical docs, so do
 * [[Adding custom voxel art to worlds]]
 * [[Materials for gameplay]] and [[Model Metadata]] and [[Material List]]
 * [[Art Style]]
-* [[Skeletal Animations]] and [[Adding or Updating a Monster in game.]]
+* [[Skeletal Animations]] and [[Adding or Updating a Monster in game]]
 * [[Customizing NPC Heads]]
 
 ## Game Design
