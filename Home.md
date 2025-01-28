@@ -19,6 +19,7 @@ We like to be open and share what are essentially internal technical docs, so do
 * [[Timelapse Viewer]]
 
 ## The Action Editor
+* [[The Action Editor: Basic Overview]]
 * [[The Action Editor: Conditions & Effects]]
 * [[The Action Editor: Making Quests]]
 
