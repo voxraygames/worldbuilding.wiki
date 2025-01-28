@@ -3,7 +3,7 @@ It is meant for (advanced) creators, not necessarily players.
 
 You typically do NOT need to know or read all of these topics to make things in Voxlands! This wiki is very technical, for users that want to go very deep in terms of creating custom worlds, or understanding how the game works.
 
-We like to be open and share what are essentially internal technical docs, so don't worry if you find something that you don't understand what it is for :)
+We like to be open and share what are essentially internal technical docs, so don't worry if you find something that you don't understand! :)
 
 [[Voxile's first ever world building competition ‐ with prizes!]]
 
@@ -17,6 +17,10 @@ We like to be open and share what are essentially internal technical docs, so do
 * [[Regions]]
 * [[File name remapping]]
 * [[Timelapse Viewer]]
+
+## The Action Editor
+* [[The Action Editor: Conditions & Effects]]
+* [[The Action Editor: Making Quests]]
 
 ## Art
 * [[Adding custom voxel art to worlds]]
