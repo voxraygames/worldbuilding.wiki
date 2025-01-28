@@ -39,6 +39,7 @@
 - [NPCSetFriendly](#npcsetfriendly)
 - [ObjectChangeModel](#objectchangemodel)
 - [ObjectExplode](#objectexplode)
+- [ObjectRemove](#objectremove)
 - [ObjectRotate](#objectrotate)
 - [ObjectRotateTo](#objectrotateto)
 - [ObjectSlide](#objectslide)
@@ -53,13 +54,13 @@
 - [Trigger](#trigger)
 - [TriggerCancel](#triggercancel)
 - [TriggerDelayed](#triggerdelayed)
-- [Print]
-- [Block]
-- [If]
-- [Nothing]
-- [Set]
-- [Get]
-- [Increment]
+- [Print](#print)
+- [Block](#block)
+- [If](#if)
+- [Nothing](#nothing)
+- [Set](#set)
+- [Get](#get)
+- [Increment](#increment)
 ***
 
 # Conditions
@@ -158,7 +159,7 @@ The tag of the region the item should be placed in to be counted.
 ![image](https://github.com/user-attachments/assets/f0d0140d-12d9-4392-9462-2d247f4f5703)
 
 * Description  
-**For use with the [Compare](#compare) function.** Returns the current time of day from 0 - 23. Useful if you want something to happen at a certain time of day.
+**For use with the [Compare](#compare) function.** Returns the current time of day from 0 - 24. Useful if you want something to happen at a certain time of day.
 
 * Use cases
   - Giving the player XP for surviving for a day.
@@ -654,5 +655,535 @@ Select the music you would like to play from this menu.
 * Use cases
   - Playing a dramatic sting just as the detective reveals the butler did it.
   - Create tension as the player snoops around the abandoned factory.
+
+[Back to top](#table-of-contents)
+
+## `MusicStopLoop`
+
+![image](https://github.com/user-attachments/assets/ae6dd07c-6cb0-4cc9-bff7-fb3d6264d28c)
+
+* Description  
+Stops any music started by [`MusicPlayLoop`](#musicplayloop).
+
+[Back to top](#table-of-contents)
+
+## `NPCAnim`
+
+![image](https://github.com/user-attachments/assets/87a28153-6911-4d85-98d7-98f78644009b)
+
+* Description  
+Activates an animation or movement on an NPC.
+
+* Functionality
+  - Anim  
+Sets the animation or movement you want the NPC to perform.
+    - `Walk to Marker`  
+Makes the NPC walk to the marker with the same `Action ID` as itself.
+    - `Work at Marker`  
+Not currently in use.
+    - `Happy Reaction`  
+Not currently in use.
+    - `Angry Reaction`  
+Not currently in use.
+    - `Follow Player`  
+Makes the NPC follow the player.
+    - `Stop Following Player`  
+Makes the NPC stop following the player.
+    - `Teleport to Marker`  
+Teleports to the NPC to the marker with the same `Action ID` as itself.
+    - `Lead Player to Marker`  
+Makes the NPC 'lead' the player to the marker with the same `Action ID` as itself. This is equivalent to `Walk to Marker` but the NPC will stop and wait if the player gets too far away.
+  - `QuestMarker`
+Overwrites the `Action ID` of the quest marker the NPC should look for. Useful if you are already using the default `Action ID` for something else.
+
+* Use cases
+  - Having an NPC run to safety before an explosion.
+  - Making Mr Whiff show the player to their hotel room.
+
+[Back to top](#table-of-contents)
+
+## `NPCSetFriendly`
+
+![image](https://github.com/user-attachments/assets/99154d40-9d04-46ad-97f0-424de3feedcc)
+
+* Description  
+Sets whether an NPC should be hostile to the player or not.
+
+* Functionality
+  - `Tag`  
+The `Host ID` of the given NPC.
+  - `Is Friendly?`  
+Toggle the hostility of the NPC. A true value will make the NPC friendly (as are all NPCs by default), where a false value will make the NPC attack the player on sight.
+
+* Use cases
+  - Give weight to the player deciding to side with an enemy faction. The good guys now hate you!
+  - Making an NPC calm down after a bout of rage.
+
+[Back to top](#table-of-contents)
+
+## `ObjectChangeModel`
+
+![image](https://github.com/user-attachments/assets/5f268c79-1551-44ac-91d1-19c3afab77bd)
+
+* Description  
+Changes a given object's model for another, and allows incremental offsets.
+
+* Functionality
+  - `Tag`  
+The tag of the given object. Note that this will not work on static objects, you will have to click `Convert to interactable` in the objects properties.
+  - `Model`  
+The model that the given object should change to.
+  - `Offset -X`  
+Number of blocks the new object should be moved in X space (east/west).
+  - `Offset -Y`  
+Number of blocks the new object should be moved in Y space (north/south).
+  - `Offset -Z`  
+Number of blocks the new object should be moved in Z space (up/down).
+  - `Offset +X`  
+Not currently in use.
+  - `Offset +Y`  
+Not currently in use.
+
+* Use cases
+  - Making a magician change the color of a bottle.
+  - Making an object deteriorate over the course of a level.
+
+[Back to top](#table-of-contents)
+
+## `ObjectExplode`
+
+![image](https://github.com/user-attachments/assets/a3d5d5b4-7817-4e35-b017-ae5e42727d54)
+
+* Description  
+Makes a given object explode.
+
+* Functionality
+  - `Tag`  
+The tag of the given object. Note that this will not work on static objects, you will have to click `Convert to interactable` in the objects properties.
+
+* Use cases
+  - Making the walls of a house explode before an Ooze invasion.
+  - Making a pipe explode if the player overloads the pressure.
+
+[Back to top](#table-of-contents)
+
+## `ObjectRemove`
+
+![image](https://github.com/user-attachments/assets/3db3be87-9295-4ee6-b528-170ea7b35c66)
+
+* Description  
+Deletes an object from the world.
+
+* Functionality
+  - `Tag`  
+The tag of the given object. Note that this will not work on static objects, you will have to click `Convert to interactable` in the objects properties.
+
+* Use cases
+  - The player gets burglarized while they are out completing a quest.
+  - A blockage is removed from a tunnel.
+
+[Back to top](#table-of-contents)
+
+## `ObjectRotate`
+
+![image](https://github.com/user-attachments/assets/8f07ca56-a6b8-4c21-b500-b76fb1e80d02)
+
+* Description  
+Rotates an object up to 360 degrees in a given rotation along a given edge. For doors, use [`ObjectRotateTo`](#objectrotateto).
+
+* Functionality
+  - `Tag`  
+The tag of the given object. Note that this will not work on static objects, you will have to click `Convert to interactable` in the objects properties.
+  - `Hinge`  
+Set the edge along which the object should rotate.
+    - `+x`  
+The object rotates along the positive X edge (westernmost, locally).
+    - `+y`  
+The object rotates along the positive Y edge (southernmost, locally).
+    - `-x`  
+The object rotates along the negative X edge (easternmost, locally).
+    - `-y`  
+The object rotates along the negative Y edge (northernmost, locally).
+  - `Type`  
+Set the direction along which the object should rotate.
+    - `Clockwise`  
+The object rotates clockwise.
+    - `CounterClockwise`  
+The object rotates counter-clockwise.
+    - `Push`  
+The object rotates away from the player, based on the angle of interaction.
+    - `Pull`  
+The object rotates towards the player, based on the angle of interaction.
+
+* Use cases
+  - Making the player angle statues for a puzzle.
+  - Allowing the player to fiddle with valves in a pump room.
+
+[Back to top](#table-of-contents)
+
+## `ObjectRotateTo`
+
+![image](https://github.com/user-attachments/assets/27520de4-f5fb-426f-8dfe-efeff1a93533)
+
+* Description  
+Rotates an object in a given rotation along a given edge to either an 'open' or 'closed' state.
+
+  - `Tag`  
+The tag of the given object. Note that this will not work on static objects, you will have to click `Convert to interactable` in the objects properties.
+  - `Hinge`  
+Set the edge along which the object should rotate.
+    - `+x`  
+The object rotates along the positive X edge (right).
+    - `+y`  
+The object rotates along the positive Y edge (back).
+    - `-x`  
+The object rotates along the negative X edge (left).
+    - `-y`  
+The object rotates along the negative Y edge (forward).
+  - `Type`  
+Set the direction along which the object should rotate.
+    - `Clockwise`  
+The object rotates clockwise.
+    - `CounterClockwise`  
+The object rotates counter-clockwise.
+    - `Push`  
+The object rotates away from the player, based on the angle of interaction.
+    - `Pull`  
+The object rotates towards the player, based on the angle of interaction.
+  - `State`  
+An integer where `0` equals closed and `1` equals open.
+
+* Use cases
+  - Secret bookcases, etc.
+  - Making a floor panel open and close depending on the position of a nearby lever.
+
+[Back to top](#table-of-contents)
+
+## `ObjectSlide`
+
+![image](https://github.com/user-attachments/assets/28a3025c-852f-487c-97a0-49cf822920a8)
+
+* Description  
+Slides an object along a distance of its own length in a given direction.
+
+* Functionality
+  - `Tag`  
+The tag of the given object.  Note that this will not work on static objects, you will have to click `Convert to interactable` in the objects properties.
+  - `Type`  
+The direction along which the object should slide.
+    - `+x`  
+The object slides in the positive X direction (right).
+    - `+y`  
+The object slides in the positive Y direction (back).
+    - `+z`  
+The object slides in the positive Z direction (up).
+    - `-x`  
+The object slides in the negative X direction (left).
+    - `-y`  
+The object slides in the negative Y direction (forward).
+    - `-z`  
+The object slides in the negative Z direction (down).
+
+* Use cases
+  - Making a haunted statue slowly edge towards something.
+  - Making a flag gradually raise up a flagpole.
+
+[Back to top](#table-of-contents)
+
+## `ObjectSlideTo`
+
+![image](https://github.com/user-attachments/assets/10381fd6-11aa-445f-8f7d-6c2539b7cd18)
+
+* Description  
+Slides an object along a distance of its own length in a given direction to either an 'open' or 'closed' state.
+
+  - `Tag`  
+The tag of the given object.  Note that this will not work on static objects, you will have to click `Convert to interactable` in the objects properties.
+  - `Type`  
+The direction along which the object should slide.
+    - `+x`  
+The object slides in the positive X direction (right).
+    - `+y`  
+The object slides in the positive Y direction (back).
+    - `+z`  
+The object slides in the positive Z direction (up).
+    - `-x`  
+The object slides in the negative X direction (left).
+    - `-y`  
+The object slides in the negative Y direction (forward).
+    - `-z`  
+The object slides in the negative Z direction (down).
+  - `State`  
+An integer where `0` equals closed and `1` equals open.
+
+* Use cases
+  - Making a secret base entrance behind two sliding boulders.
+  - Having a hidden lever come out from the floor.
+
+[Back to top](#table-of-contents)
+
+## `ObjectSwapModel`
+
+![image](https://github.com/user-attachments/assets/c81b47d9-aad0-4ad1-9acc-5c365f4a5026)
+
+* Description  
+Not currently in use. Please use [`ObjectChangeModel`](#objectchangemodel).
+
+[Back to top](#table-of-contents)
+
+## `ObjectSwapModelTo`
+
+![image](https://github.com/user-attachments/assets/a44906e0-0c58-4ee2-bbe2-c56741599235)
+
+* Description  
+Not currently in use. Please use [`ObjectChangeModel`](#objectchangemodel).
+
+[Back to top](#table-of-contents)
+
+## `PlatformGoTo`
+
+![image](https://github.com/user-attachments/assets/56a09571-025c-4302-9748-c251dd8c2fe2)
+
+* Description  
+Moves a platform entity to a designated quest marker index (specified with a comma-separated list in the `Behaviour` box of your platform's properties).
+
+* Functionality
+  - `Tag`  
+The tag of the given platform entity.
+  - `Index`  
+The index of the quest marker the platform should move to. For example, if your platform's `Behaviour` box contains "qm1,qm2,qm3,qm4", setting the index to `0` would move the platform to the location of qm1, whereas an index of `2` would move it to the location of qm3.
+
+* Use cases
+  - Making a working lift where the player can select floors from a list of buttons.
+  - Creating a 'ferryman' NPC who can take the player to specific ports around your level.
+
+[Back to top](#table-of-contents)
+
+## `PlatformNext`
+
+![image](https://github.com/user-attachments/assets/8c5c13e5-6e81-44e3-8e3c-71123a253240)
+
+* Description  
+If possible, moves the platform to the next quest marker (specified with a comma-separated list in the `Behaviour` box of your platform's properties).
+
+* Functionality
+  - `Tag`  
+The tag of the given platform entity.
+
+[Back to top](#table-of-contents)
+
+## `PlatformPrev`
+
+![image](https://github.com/user-attachments/assets/ad1285ac-1ca6-468c-8530-663c88522495)
+
+* Description  
+If possible, moves the platform to the previous quest marker (specified with a comma-separated list in the `Behaviour` box of your platform's properties).
+
+* Functionality
+  - `Tag`  
+The tag of the given platform entity.
+
+[Back to top](#table-of-contents)
+
+## `SetDayTime`
+
+![image](https://github.com/user-attachments/assets/018423f3-8e6c-4bda-8244-0bde3f8c8991)
+
+* Description  
+Set a time of day to smoothly interpolate to, at a given speed.
+
+* Functionality
+  - `Hour`  
+Set the time of day 0 - 24.
+  - `Advance`  
+How quickly the day/night cycle should continue to advance **after** it reaches the specified time (default is 0.2).
+  - `Orientation`  
+The angle of the sun and the moon relative to your level.
+  - `Transition`  
+The speed of the transition to the new specified time (in degrees per second).
+
+* Use cases
+  - Making a useable bed that the player can sleep in to advance the time of day.
+  - Making your level take place over only one day, advancing the time only at certain points.
+
+[Back to top](#table-of-contents)
+
+## `SetFogDistance`
+
+![image](https://github.com/user-attachments/assets/42b1a0c7-656c-4e00-9df3-0c2c8fecfa98)
+
+* Description  
+Set the thickness of the world fog.
+
+* Functionality
+  - `Distance`  
+Set the distance, from the player, at which the fog should be drawn in.
+
+* Use cases
+  - Giving your graveyard some serious ambience.
+  - Making the fog roll in over the course of your level to signify an approaching evil.
+
+[Back to top](#table-of-contents)
+
+## `TeleportPlayer`
+
+![image](https://github.com/user-attachments/assets/21124168-285b-47a6-82aa-3d941fe85fcf)
+
+* Description  
+Teleports the player to the quest marker with the same `Action ID` as itself.
+
+* Functionality
+  - `QuestMarker`  
+Overwrites the `Action ID` of the quest marker the player should teleport to. Useful if you are already using the default `Action ID` for something else.
+
+* Use cases
+  - Disorientating the player by moving them around a maze-like level.
+  - Having the player be "captured" by an evil wizard, who locks them in a tower.
+
+[Back to top](#table-of-contents)
+
+## `Trigger`
+
+![image](https://github.com/user-attachments/assets/2c5851b7-a3d7-467d-8805-c3961f599cbb)
+
+* Description  
+Activates a trigger, usually in the `TriggerHost`. Useful in advanced quest structures.
+
+* Functionality
+  - `Action ID`  
+The Action ID of the action that contains the trigger.
+
+* Use cases
+  - Unlocking the cell doors when the player hits the override button in the warden's office.
+  - Setting a mob of NPCs to attend a meeting at the town hall.
+
+[Back to top](#table-of-contents)
+
+## `TriggerCancel`
+
+![image](https://github.com/user-attachments/assets/f9b43a1c-e8c0-447f-a953-e69aff86ca92)
+
+* Description  
+Used to cancel an impending trigger, activated by [`TriggerDelayed`](#triggerdelayed).
+
+* Functionality
+  - `Action ID`  
+The Action ID of the action that contains the trigger.
+
+* Use cases
+  - The player successfully disarmed the bomb.
+  - Allowing the player to step out of a lift before the doors close.
+
+[Back to top](#table-of-contents)
+
+## `TriggerDelayed`
+
+![image](https://github.com/user-attachments/assets/874c6b1b-d801-4b0e-97b5-bde1e1a0ea25)
+
+* Description  
+Used to activate a trigger after a given number of seconds.
+
+* Functionality
+  - `Action ID`  
+The Action ID of the action that contains the trigger.
+  - `Seconds`  
+Set the length of time the game should wait before activating the trigger.
+
+* Use cases
+  - Arming a bomb that the player must disarm or run away from.
+  - Giving the player a time limit to complete an obstacle course.
+
+[Back to top](#table-of-contents)
+
+## `Print`
+
+![image](https://github.com/user-attachments/assets/73f55fe1-9f50-4f1a-b18e-5670604bc53c)
+
+* Description  
+Prints a message to the screen. Useful for testing.
+
+* Functionality
+  - `Message`  
+The text that should be printed to the screen.
+
+[Back to top](#table-of-contents)
+
+## `Block`
+
+![image](https://github.com/user-attachments/assets/69b2e510-cbde-44d7-bdd1-c592250d4eb5)
+
+* Description  
+A single operation which can contain a block of operations. Useful for keeping your workflow clean when making an action that contains lots of effects.
+
+* Functionality
+  - `Nothing | Op`  
+The `Op` button next to `Nothing` allows you to select an operation to be included in the block.
+
+[Back to top](#table-of-contents)
+
+## `If`
+
+![image](https://github.com/user-attachments/assets/ab8bf7bf-aa52-40d1-944b-1330348f8063)
+
+* Description  
+Allows you to select one of two operations based on a true or false value.
+
+* Functionality
+  - `Condition`  
+The true or false value against which the operation is chosen.
+  - `Nothing | Op`  
+The `Op` button next to `Nothing` allows you to select an operation to be included in the statement. Note that the top operation will activate if `Condition` is true, and the bottom operation will activate if the `Condition` is false.
+
+[Back to top](#table-of-contents)
+
+## `Nothing`
+
+![image](https://github.com/user-attachments/assets/9c7003e6-f082-4ffa-ae4c-2fa49a17de3d)
+
+* Description  
+Does nothing until replaced by another operation. Not sure why this is here to be honest.
+
+[Back to top](#table-of-contents)
+
+## `Set`
+
+![image](https://github.com/user-attachments/assets/f340029e-edca-4dd4-9e6b-74dd3378db5c)
+
+* Description  
+Used to set a global variable to a given value (set by using the `+` button under the `Globals` tab in the action editor).
+
+* Functionality
+  - `Global`  
+The variable of which you are setting the value.
+  - `Value`  
+The new value of the global variable.
+
+[Back to top](#table-of-contents)
+
+## `Get`
+
+![image](https://github.com/user-attachments/assets/584b0b0a-a4ee-4b64-ab13-d5db4cf37009)
+
+* Description  
+Used to get the value of a global variable (set by using the `+` button under the `Globals` tab in the action editor).
+
+* Functionality
+  - `Global`  
+The variable of which you are getting the value of.
+
+[Back to top](#table-of-contents)
+
+## `Increment`
+
+![image](https://github.com/user-attachments/assets/bb468a8d-5f9f-4389-a6d1-73fb9ee55a2a)
+
+* Description  
+Used to increment (add to) the value of a global variable (set by using the `+` button under the `Globals` tab in the action editor).
+
+* Functionality
+  - `Global`  
+The variable of which you are incrementing.
+  - `Increment`  
+The amount you are adding to the global variable.
 
 [Back to top](#table-of-contents)
