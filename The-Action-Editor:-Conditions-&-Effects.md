@@ -1141,7 +1141,7 @@ The `Op` button next to `Nothing` allows you to select an operation to be includ
 ![image](https://github.com/user-attachments/assets/9c7003e6-f082-4ffa-ae4c-2fa49a17de3d)
 
 * Description  
-Does nothing until replaced by another operation. Not sure why this is here to be honest.
+Does nothing until replaced by another operation. Useful if you want your [`If`](#if) statement to not have an `else`.
 
 [Back to top](#table-of-contents)
 
