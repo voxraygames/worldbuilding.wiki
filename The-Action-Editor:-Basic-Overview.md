@@ -4,6 +4,7 @@
   * [Main Tabs](#main-tabs)
   * [Action Hosts](#action-hosts)
   * [Host Properties](#host-properties)
+  * [Action Properties](#action-properties)
 
 # Introduction
 The Voxile Editor comes with a robust scripting system called the **Action Editor**, which can be used for:
@@ -130,3 +131,28 @@ Items which are craftable or purchasable from this host. Note that for entity to
 
 - `Add Action`  
 Add an 'action' to your host. This may be dialogue, quest objectives, action triggers, etc.
+
+## Action Properties
+
+![image](https://github.com/user-attachments/assets/64b00d9e-c42d-4c5b-9818-80fb88f0f06c)
+
+Clicking `Add Action` adds an action to the Action Host.
+
+- `Action ID`  
+The unique ID which allows you to reference this dialogue in scripting. By default, this is a string of 18 random numbers.
+
+- `Prompt`  
+In dialogue, what the player 'says' to initiate this action.
+
+- `Response`  
+In dialogue, what is said back to the player by the Action Host (usually an NPC).
+
+- `Summary`  
+If this action begins a quest, the summary is the quest objective in the player's quest log. Otherwise ignored.
+
+- `Welcome back`  
+Generic text which is said by the Action Host if the player speaks to them in the midst of fulfilling a quest objective.
+
+- `Activation`  
+  - `Activated at NPC Spawn`  
+Should this action be activatable at the beginning of the level? If not, it must be activated with an [activate](The-Action-Editor%3A-Conditions-%26-Effects#activate) effect.
