@@ -36,7 +36,7 @@ Note: This competition is completely free to enter and the Voxile demo is availa
 
 ## How to Submit
 
-Email nkoruna@voxraygames.com with the following information:
+Email criss@voxraygames.com with the following information:
 
 • First and Last Name.
 • Country.
