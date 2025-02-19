@@ -40,8 +40,8 @@ Some of these arguable could use more variation, e.g. should be have different k
 - Organic:
   - [x] meat (1, 0.1)
   - [x] plant (1, 0.03)
-  - [x] food (1, 0.05)
-  - [x] slime (1, 0.05)
+  - [x] vegetables (1, 0.05) (used to be "food")
+  - [x] oil (1, 0.05) (used to be "slime")
   - [x] ooze (1, 0.05)
   - [x] leather (3, 0.1)
   - [x] fur (3, 0.1)
