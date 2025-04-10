@@ -1,0 +1,16 @@
+# April 10, 2025
+- Different wood types now span three material levels:
+  - lightwood -> Level 1
+  - wood -> Level 2
+  - hardwood -> Level 3
+- Ores are one level weaker than their corresponding metals
+  - ironore -> level 3
+  - copperore -> level 3
+  - silverore -> level 4
+  - goldore -> level 4
+- Screws, gears and springs materials are made from lower-level metals
+  - springs -> copper
+  - screws -> iron
+  - gears -> iron
+- Bricks are made from clay via the smelter
+- Paper is made from wood and water (for now!)
