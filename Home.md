@@ -33,6 +33,7 @@ We like to be open and share what are essentially internal technical docs, so do
 ## Game Design
 * [[Game Design]]
 * [[Game Design Bias]]
+* Check out [[Crafting Updates]] to see what's changed recently in the crafting tree!
 
 ## Tech
 * [[Terminology]]
