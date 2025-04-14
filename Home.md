@@ -7,6 +7,9 @@ We like to be open and share what are essentially internal technical docs, so do
 
 [[Voxile's first ever world building competition ‐ with prizes!]]
 
+## Recent Changes or Updates
+* [[Crafting Updates]]
+
 ## Level Design
 * General editor intro [Editor doc](https://docs.google.com/document/d/1co2AFVdwy7VhKhUhGIwxOea_dHQM1h_cZtWNXWf2ks8/edit#heading=h.lfnnqlbxlyqh) (to be moved to wiki!)
 * [[World Building Style Guide]]
