@@ -57,6 +57,7 @@
 - [Trigger](#trigger)
 - [TriggerCancel](#triggercancel)
 - [TriggerDelayed](#triggerdelayed)
+- [VendorChange](#vendorchange)
 - [Print](#print)
 - [Block](#block)
 - [If](#if)
@@ -1146,6 +1147,20 @@ Set the length of time the game should wait before activating the trigger.
   - Giving the player a time limit to complete an obstacle course.
 
 [Back to top](#table-of-contents)
+
+## `VendorChange`
+
+![image](https://github.com/user-attachments/assets/8199a8ad-110b-4dfb-a055-770c3a7837ac)
+
+* Description  
+Add or change the price of an object that a vendor is selling.
+* Functionality
+  - `Host ID`  
+The Host ID of the vendor to change.
+  - `Item`  
+The item to add or change.
+  - `Value`  
+The new price of the item.
 
 ## `Print`
 
