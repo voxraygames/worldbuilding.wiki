@@ -1,6 +1,8 @@
 ## Table of Contents
 
 ### Conditions
+- [Blocker](#blocker)
+- [CheckDayTimeHour](#checkdaytimehour)
 - [CountItem](#countitem)
 - [CountItemInRegion](#countiteminregion)
 - [CountItemInRegionByName](#countiteminregionbyname)
@@ -64,6 +66,36 @@
 ***
 
 # Conditions
+
+## `Blocker`
+
+![image](https://github.com/user-attachments/assets/818a3b5c-773b-496f-bcf0-8afad335677c)
+* Description   
+Specify a condition that if true will prevent this effect from executing.
+* Functionality   
+  - `Condition`
+The condition that, if true, will prevent this effect from executing.
+ 
+* Use cases
+  - TODO
+
+[Back to top](#table-of-contents)
+
+## `CheckDayTimeHour`
+
+![lobster_matvoxels_23kXadRx5U](https://github.com/user-attachments/assets/8d20e6c5-f5f3-493e-8db9-80cec024d7d1)
+* Description   
+Checks if the current hour has elapsed. This is preferable to checking [DayTimeHour](#daytimehour) manually, since that may cause the effect to trigger many times.
+* Functionality   
+  - `Hour`
+The hour to check, between 0 and 23.
+ 
+* Use cases
+  - Giving the player XP for surviving for a day.
+  - Making a shop open at 9am and close at 5pm.
+  - Making Mr Whiff walk around the level at certain times of day.
+
+[Back to top](#table-of-contents)
 
 ## `CountItem`
 
@@ -158,17 +190,13 @@ The tag of the region the item should be placed in to be counted.
 
 ![image](https://github.com/user-attachments/assets/f0d0140d-12d9-4392-9462-2d247f4f5703)
 
-* Description  
-**For use with the [Compare](#compare) function.** Returns the current time of day from 0 - 24. Useful if you want something to happen at a certain time of day.
-
-* Use cases
-  - Giving the player XP for surviving for a day.
-  - Making a shop open at 9am and close at 5pm.
-  - Making Mr Whiff walk around the level at certain times of day.
+* Description   
+**Prefer to use [CheckDayTimeHour](#checkdaytimehour) instead when possible.**
+Returns the current time of day from 0 - 24.
 
 [Back to top](#table-of-contents)
 
-## `FaliureDescription`
+## `FailureDescription`
 
 ![image](https://github.com/user-attachments/assets/6f41f79c-fcf2-481b-b01b-fbc0a357c7c3)
 
