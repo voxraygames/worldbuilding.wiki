@@ -13,7 +13,7 @@ We like to be open and share what are essentially internal technical docs, so do
 ## Level Design
 * General editor intro [Editor doc](https://docs.google.com/document/d/1co2AFVdwy7VhKhUhGIwxOea_dHQM1h_cZtWNXWf2ks8/edit#heading=h.lfnnqlbxlyqh) (to be moved to wiki!)
 * [[World Building Style Guide]]
-* [[Action Editor]] and [[Quest markers]]
+* [[Quest markers]]
 * [[Entities]]
 * [[Triggers]]
 * [[Multi‐Place-Objects-in-the-Editor]]
