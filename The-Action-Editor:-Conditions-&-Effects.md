@@ -83,7 +83,7 @@ The condition that, if true, will prevent this effect from executing.
 
 ## `CheckDayTimeHour`
 
-![lobster_matvoxels_23kXadRx5U](https://github.com/user-attachments/assets/8d20e6c5-f5f3-493e-8db9-80cec024d7d1)
+![image](https://github.com/user-attachments/assets/8d20e6c5-f5f3-493e-8db9-80cec024d7d1)
 * Description   
 Checks if the current hour has elapsed. This is preferable to checking [DayTimeHour](#daytimehour) manually, since that may cause the effect to trigger many times.
 * Functionality   
@@ -499,10 +499,13 @@ Even if the action has already been completed, it is activated. It is **not** ad
 
 ## `ActivateAgain`
 
-![image](https://github.com/user-attachments/assets/1d623814-d3d8-4d7e-85c6-cc7ddcd07624)
+![image](https://github.com/user-attachments/assets/43f28bf4-aeb8-4981-93ca-6d7d5e89af7a)
 
 * Description  
 Used to activate an action, even if it has already been completed.
+* Functionality
+    - `Silent`   
+If true, the quest is **not** added to the quest log.
 
 * Use cases
   - Making a procedural quest restart after the player completes it.
@@ -512,10 +515,13 @@ Used to activate an action, even if it has already been completed.
 
 ## `ActivateAgainUnlocked`
 
-![image](https://github.com/user-attachments/assets/884eb265-3c07-410d-b03d-d33d61d239fa)
+![image](https://github.com/user-attachments/assets/347ceba7-5722-4165-a1e7-64f0c1f8ba04)
 
 * Description  
 Used to make a 'locked' item (usually a door) permanently unlock and be infinitely repeatable.
+* Functionality
+    - `Silent`   
+If true, the quest is **not** added to the quest log.
 
 * Use cases
   - Making the second door of a double door also unlock, if the player unlocks one of them.
@@ -525,10 +531,13 @@ Used to make a 'locked' item (usually a door) permanently unlock and be infinite
 
 ## `ActivateNext`
 
-![image](https://github.com/user-attachments/assets/8ecde91d-87a0-4c10-b277-cbb598e6ea77)
+![image](https://github.com/user-attachments/assets/02e5de95-0448-4271-a4dd-ad7b406f902c)
 
 * Description  
-Used to activate the next action in the list. Added to an action by default if no other conditions are specified.
+Used to activate the next action in the list.
+* Functionality
+  - `How`  
+How the referenced action should be affected by this operation. See [Activate](#activate) for more information.
 
 [Back to top](#table-of-contents)
 
