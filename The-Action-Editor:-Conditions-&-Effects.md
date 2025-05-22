@@ -52,6 +52,7 @@
 - [PlatformPrev](#platformprev)
 - [SetDayTime](#setdaytime)
 - [SetFogDistance](#setfogdistance)
+- [SoundPlay](#soundplay)
 - [TeleportPlayer](#teleportplayer)
 - [Trigger](#trigger)
 - [TriggerCancel](#triggercancel)
@@ -1059,6 +1060,20 @@ Set the distance, from the player, at which the fog should be drawn in.
 * Use cases
   - Giving your graveyard some serious ambience.
   - Making the fog roll in over the course of your level to signify an approaching evil.
+
+[Back to top](#table-of-contents)
+
+## `SoundPlay`
+
+![image](https://github.com/user-attachments/assets/e9a5a152-2d10-4c97-a704-557b7b4f1b42)
+
+* Description  
+Play a sound.
+* Functionality
+  - `Sound`  
+The sound to play.
+  - `Volume`  
+The volume to play the sound at, from 0 to 1.
 
 [Back to top](#table-of-contents)
 
