@@ -104,6 +104,18 @@ Here are all the fields you can specify:
 * `workbench`: (string) one of `player` `wood` `stone` `iron` `smelter` `stove` `campfire` `magic`.
   This determines the workbench the item will be crafted on if turned into a blueprint.
 
+* `respawn`: (optional object)
+  ```
+    {
+        inactive_model: string,  // Which model to use when the respawn object is inactive.
+        active_model: string,  // Which model to use when the respawn object is active.
+    }
+  ```
+
+* `connected`: (string)  if set, some combination of "-X+X-Y+Y-Z+Z", e.g. "-X+Z". Represents how this object should connect to other objects (for the purposes of determining whether objects should fall)
+* `inhibit_falling`: (bool)  if true, this object won't fall and won't cause other objects nearby to fall when added/removed.
+
+
 You should generally only specify fields that are not at their default values.
 
 `mats/building/multi_props.json`:
