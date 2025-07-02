@@ -1,74 +1,87 @@
-It is important that we build up a correct set of materials for all world objects for crafting and destruction.
+Every last object and item in the game is (eventually) built from _materials_. Materials can be mined from in-world objects with jackhammers, and used in crafting recipes to build new objects or items.
 
-We can now assign materials even after the fact, and for sub models in multi_ files, see https://github.com/aardappel/matvoxels/wiki/Model-Metadata, so it is important we have the right ones available!
+Materials are sorted into 5 _levels_, 1 through 5.  The _level_ of a material is important for the following reasons:
+- Primarily, for jackhammering to gain those resources: more powerful jackhammers can mine higher-level materials.  A level 2 jackhammer can mine wood, but not stone
+- Second, for crafting progression: _generally speaking_, higher-level, more-powerful items will be crafted from higher-level materials as players climb the crafting tree
+- Thirdly, for destruction: the power of a weapon relative to the level of the material affects the destruction to the environment when objects take damage
 
-To create more materials, all that needs to be done is to add them to the `canonical` and `canonical_damaged` folders, and the game will know about them.
+While any object _can_ be made of any material, there are patterns to their sources and uses.
 
-Before thinking to add them, understand that these play a different role than materials in other games. These materials are things you obtain when breaking down a world model, and that same model can also be crafted from, so a wooden door with iron bracing results in wood+iron and can be made from the same. So this list shouldn't contain things like "iron bar" which is not a material, but a model consisting of a material. Thus, to put something on this list, think what models would consist of this.
+## Level 1 Materials
+| **IMAGE** | **NAME** | **PRIMARY SOURCES** | **PRIMARY USES** |
+|:---:|:---:|:---|:---|
+|  | Garbage | Garbage is a "null" material -- if you find it, you've found a bug! | None |
+|  | Paper | Mined from man-made objects, crafted from wood and water | Crafting spells |
+|  | Meat | Meat is not used in the world much, it's just a basis for monster part resources | None | 
+|  | Plant | Mined from trees and grass | Crafting health packs, Crafting Rope material |
+|  | Vegetable | Vegetable is not used in the world much, it is merely a basis for plant-based food resources | None |
+|  | Oil | Mined from deep terrain blocks Dropped by monsters Mined from oil barrels etc... | Cooking, making light sources |
+|  | Ooze | Dropped by Monsters Mined from ooze objects | Crafting potions |
+|  | Wool | _Currently not very available_ | _Currently under-utilized_ |
+|  | Feathers | Dropped by Monsters | Crossbow Bolts |
+|  | Seeds | _Currently not very available_ | _Currently under-utilized_ |
+|  | Dirt | Mined from dirt blocks | _Currently under-utilized_ |
+|  | Sand | Mined from beach or desert blocks | Smelting to Glass |
+|  | Clay | Mined from beach blocks | Smelts into Brick material, crafting Campfire and Workbenches |
+|  | Gravel | Mined from beach blocks or high-altitude blocks | Crafting Crossbow Bolt ammo, Maces, Throwing Stones, and Campfires |
+|  | Water | Gathered from water with water tool | Cooking food, crafting paper, crafting spells |
+|  | Ice | Gathered from ice blocks | Crafting food, melting down to craft water, crafting spells |
+|  | Lightwood | _Currently not very available_ | _Currently under-utilized_ |
 
-Some of these arguable could use more variation, e.g. should be have different kinds of wood, gems, etc? Maybe yes, but we should be aware of the gameplay effects: if there's certain things that need `pine_wood` instead of `wood`, can the player obtain this? Are there trees in the world that give this? Is it fun to have to search for specific wood types when crafting wood things? The answer may be yes, but it should be thought about.. we likely will want to create "subclasses" of some materials, but not all. Most less common materials are probably fine having a single generic type. Also think of inventory management, having your inventory cluttered by 10 types of everything does not make for a more fun game. Also, just because we only have 1 crystal material doesn't mean we can't craft different colored materials from it, in the end the visual representation is a property of the model, not the material!
 
-(between parenthesis: the jackhammer level to destroy this material, 1-5, followed by weight)
+## Level 2 Materials
+| **IMAGE** | **NAME** | **PRIMARY SOURCES** | **PRIMARY USES** |
+|:---:|:---:|:---|:---|
+|  | Wood | Mined from trees Mined from man-made objects | Cooking food, building low-level weapons, building structures, and smelting into Coal Material |
+|  | Bark | _Currently not very available_ | _Currently under-utilized_ |
+|  | Resin | _Currently not very available_ | _Currently under-utilized_ |
+|  | Fabric | Crafted from cotton Mined from man-made objects | Crafting weapons, armor, Workbenches, and other gear, as well as health packs |
+|  | Rope | Crafted from plant, and mined from man-made objects | Crafting weapons, armor, Workbenches, and other gear |
+|  | Glass | Smelted from sand Mined with man made objects | Crafting higher-level guns, Water Tools, Potion bottles, lighting fixtures, and windows |
 
-- Generic:
-  - [x] garbage (1, 0.05)
-- Metals:
-  - [x] iron (4, 0.4)
-  - [x] steel (5, 0.5)
-  - [x] copper (4, 0.35)
-  - [x] silver (5, 0.6)
-  - [x] gold (5, 0.8)
-- Ores/Raw (made into metals using a smelter?):
-  - [x] ironore (4, 0.4)
-  - [x] copperore (4, 0.35)
-  - [x] silverore (5, 0.6)
-  - [x] goldore (5, 0.8)
-  - [x] flint (3, 0.2)
-  - [x] coal (3, 0.2)
-  - [x] crystal (4, 0.15)
-  - [x] gem (5, 0.25)
-- Woods:
-  - [x] wood (2, 0.15)
-  - [x] darkwood (2, 0.2)
-  - [x] lightwood (2, 0.1)
-  - [x] paper (1, 0.02)
-  - [x] bark (2, 0.1)
-  - [x] resin (2, 0.1)
-- Stones:
-  - [x] stone (3, 0.3)
-  - [x] brick (3, 0.3)
-- Organic:
-  - [x] meat (1, 0.1)
-  - [x] plant (1, 0.03)
-  - [x] vegetables (1, 0.05) (used to be "food")
-  - [x] oil (1, 0.05) (used to be "slime")
-  - [x] ooze (1, 0.05)
-  - [x] leather (3, 0.1)
-  - [x] fur (3, 0.1)
-  - [x] fabric (2, 0.05)
-  - [x] wool (1, 0.02)
-  - [x] bone (3, 0.2)
-  - [x] feathers (1, 0.01)
-  - [x] rope (2, 0.05)
-  - [x] seeds (1, 0.01)
-- Earth:
-  - [x] dirt (1, 0.1)
-  - [x] sand (1, 0.1)
-  - [x] clay (1, 0.15)
-  - [x] gravel (1, 0.2)
-- Glass: 
-  - [x] glass (2, 0.1)  (this used to be 3, but since its so easy to break, 2 seems like it fits better)
-- Liquids
-  - [x] water (1, 0.1)
-  - [x] ice (1, 0.1)
-- Advanced:
-  - [x] plastic (4, 0.2)
-  - [x] rubber (4, 0.2)
-  - [x] electronics (5, 0.3)
-  - [x] gears (4, 0.4)
-  - [x] screws (4, 0.5)
-  - [x] springs (4, 0.3)
-  - [x] batteries (5, 0.5)
-  - [x] chemicals (5, 0.2)
-  - [x] gunpowder (5, 0.2)
+## Level 3 Materials
+| **IMAGE** | **NAME** | **PRIMARY SOURCES** | **PRIMARY USES** |
+|:---:|:---:|:---|:---|
+|  | Darkwood | _Currently not very available_ | _Currently under-utilized_ |
+|  | Flint | _Currently not very available_ | _Currently under-utilized_ |
+|  | Coal | Smelted from wood | Smelting, high-level cooking on the Stove |
+|  | Stone | Mined from most terrain blocks, mined from man-made objects | Crafting Structures, and crafting low-level weapons and workbenches |
+|  | Brick | Smelted from Clay, mined from man-made objects | Crafting structures, crafting some workbenches |
+|  | Leather | Dropped by Monsters | Crafting armor, boots, and mid-level weapons |
+|  | Fur | Dropped by Monsters | _Currently under-utilized_ |
+|  | Bone | Dropped by Monsters and mined from Beach Blocks | Crafting mid-level weapons |
+|  | Ironore | Mined from Iron Piles | Smelting Iron |
+|  | Copperore | Mined from Copper Piles | Smelting Copper |
 
+## Level 4 Materials
+| **IMAGE** | **NAME** | **PRIMARY SOURCES** | **PRIMARY USES** |
+|:---:|:---:|:---|:---|
+|  | Iron | Smelted from Iron Ore | Crafting melee weapons Smelting Steel |
+|  | Copper | Smelted form Copper Ore | Ammunition Crafting low-level guns |
+|  | Crystal | Harvested in Overhang biome | Crafting Respawn Totems, the Magic Workbench, and Spells |
+|  | Plastic | Found in chests or mined from man-made objects | Crafting high-level weapons and items |
+|  | Rubber | Found in chests or mined from man-made objects | Crafting higher-level boots and higher-level weapons and tools |
+|  | Gears | Crafted from iron, dropped by Monsters, mined from man-made objects | Crafting higher-level weapons and tools |
+|  | Screws | Crafted from iron, dropped by Monsters, mined from man-made objects | Crafting higher-level weapons and tools |
+|  | Springs | Crafted from copper, dropped by Monsters, mined from man-made objects | Crafting higher-level weapons and tools |
+|  | Silverore | Mined from Silver Piles | Smelting Silver |
+|  | Goldore | Mined from Gold Piles | Smelting Gold |
+
+## Level 5 Materials
+| **IMAGE** | **NAME** | **PRIMARY SOURCES** | **PRIMARY USES** |
+|:---:|:---:|:---|:---|
+|  | Steel | Smelted from Iron, or mined from man-made objects | Crafting higher-level melee, armor, boots, and guns |
+|  | Silver | Smelted from Silver Ore | Crafting spell books |
+|  | Gold | Smelted from Gold Ore | Crafting: Spell Books, high level armor, coins |
+|  | Gem | Mined from Gem Piles | Crafting higher-level weapons |
+|  | Electronics | Found in chests and dropped by monsters | Crafting higher-level guns and tools |
+|  | Batteries | Found in chests and dropped by monsters | Crafting higher-level tools |
+|  | Chemicals | _Currently not very available_ | _Currently under-utilized_ |
+|  | Gunpowder | Found in chests and dropped by monsters | Crafting ammunition |
+
+*** 
+
+**Material Notes**
+- Note that crafting can require a variety of item types -- including other objects, weapons, tools, or resources -- but at the end of the day, everything in Voxile is comprised of a root, elemental material.
+- A very special material is **Garbage**, which is basically a _null_ material. You should never see it in game, it's just there if someone forgets to assign a material to an object.  If you see garbage, please report it!
+- Some materials can be crafted from other materials or resources.  Fabric material, for instance, can be crafted from the abundant Cotton resource.  Iron material can be smelted from the Ironore material.
