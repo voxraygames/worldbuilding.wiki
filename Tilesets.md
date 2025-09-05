@@ -28,6 +28,10 @@ The names of the models (either the filename, or if all in a single multi .vox f
 
 Rather than voxel models, you can also make these out of brushes. To do so, first create the 6 brushes in a world, then save them out into individual brush files, and then add .json metadata to these files as per the above (you can see many examples of such brush files in `brush/3x3` for example, and a world where they were created in `worlds/dev/landscape3x3.world`). Then, when these brushes are loaded into a new world (and thus the new metadata takes effect) you can build with these brushes and see them auto-adapt like above.
 
+Here's an example of tileset brushes used for landscape in-game:
+
+<img width="1157" height="701" alt="screenshot-2025-09-05-11-33-27" src="https://github.com/user-attachments/assets/24b52ea5-f88f-44bc-8f9f-9e6b282ed203" />
+
 ### Variants
 
 Since having just one object for each of the 6 configurations may lead to repetitive looking tiling, you can also specify variants for each. This is done by yet another number counter in the filename, e.g. `brush/myset/mybrush_0_1.mvfb` says this is configuration `1` (from the above list), variant `0`. You can have as many variants as you want, counting up from `0`, and the game will automatically load them all and pick randomly from each placement.
