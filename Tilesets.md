@@ -26,7 +26,7 @@ The names of the models (either the filename, or if all in a single multi .vox f
 
 ### Brushes
 
-Rather than voxel models, you can also make these out of brushes. To do so, first create the 6 brushes in a world, then save them out into individual brush files, and then add .json metadata to these files as per the above (you can see many examples of such brush files in `brush/3x3` for example, and a world where they were created in `worlds/dev/landscape3x3.world`). Then, when these brushes are loaded into a new world (and thus the new metadata takes effect) you can build with these brushes and see them auto-adapt like above.
+Rather than voxel models, you can also make these out of brushes. To do so, first create the 6 brushes in a world, then save them out into individual brush files, and then add .json metadata to these files as per the above (you can see many examples of such brush files in `brush/3x3` for example, and a world where they were created in `worlds/dev/base_tileset.world`). Then, when these brushes are loaded into a new world (and thus the new metadata takes effect) you can build with these brushes and see them auto-adapt like above.
 
 Here's an example of tileset brushes used for landscape in-game:
 
