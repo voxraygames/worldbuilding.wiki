@@ -1,6 +1,16 @@
 A tileset is a set of 6 (or sometimes 16) voxel models or brushes that the game will automatically place for you fitting to neighboring objects of the same tileset.
 
-For example, here are two tilesets, an orange and a green one:
+For example, here are two tilesets, an orange and a green one, made as simple voxel models in MagicaVoxel (you can find these in `mats/base/tilesets/multi_tileset_example.vox`):
+
+<img width="1677" height="871" alt="MagicaVoxel_21rjZXB8rX" src="https://github.com/user-attachments/assets/7903a089-267f-4226-9aa5-a1e204302ed4" />
+
+When using any of these in game in the editor, the game will automatically pick the right model from the set of 6, at the correct rotation, to fit:
+
+<img width="656" height="476" alt="screenshot-2025-09-05-10-52-08" src="https://github.com/user-attachments/assets/fde690f8-ed39-4e45-9dda-4f2986b217b1" />
+
+The best part is that this works even in-game, if a player destroys one of these blocks, the remaining blocks will adapt to the new shape.
+
+Notice that the orange green are separate, which is because they are different tilesets. A tileset is determined by the `tileset` metadata, for example `{ tileset: "my_green_tileset1" }` (
 
 
 
