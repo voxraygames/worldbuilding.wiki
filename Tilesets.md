@@ -2,7 +2,8 @@ A tileset is a set of 6 (or sometimes 16) voxel models or brushes that the game 
 
 For example, here are two tilesets, an orange and a green one, made as simple voxel models in MagicaVoxel (you can find these in `mats/base/tilesets/multi_tileset_example.vox`):
 
-<img width="1677" height="871" alt="MagicaVoxel_21rjZXB8rX" src="https://github.com/user-attachments/assets/7903a089-267f-4226-9aa5-a1e204302ed4" />
+<img width="839" height="436" alt="MagicaVoxel_21rjZXB8rX" src="https://github.com/user-attachments/assets/b9a2709a-1212-444f-bdf7-477663b7cd3c" />
+
 
 When using any of these in game in the editor, the game will automatically pick the right model from the set of 6, at the correct rotation, to fit:
 
@@ -20,4 +21,6 @@ The names of the models (either the filename, or if all in a single multi .vox f
    * `_4`: 4 sides the same, i.e. an object in the center.
    * `_5`: 2 sides the same, but on opposite sides, i.e. the middle of a line.
 
-There are examples of sets of brushes that conform to this pattern in `worlds/dev/landscape3x3.world`
+Rather than voxel models, you can also make these out of brushes. To do so, first create the 6 brushes in a world, then save them out into individual brush files, and then add .json metadata to these files as per the above (you can see many examples of such brush files in `brush/3x3` for example, and a world where they were created in `worlds/dev/landscape3x3.world`). Then, when these brushes are loaded into a new world (and thus the new metadata takes effect) you can build with these brushes and see them auto-adapt like above.
+
+
