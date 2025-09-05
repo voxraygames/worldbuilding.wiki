@@ -41,3 +41,22 @@ But that assumes the design of the tile works with rotation. If you want to crea
 This is of course a lot more work, and uses more memory, so use this only when needed. 
 
 To do this, the tileset name must include the string `16`, e.g. `{ tileset: "my_green_tileset16_1" }`. The game will now know to load 16 voxel models or brushes (named all the way up to `_15`), and when placing them, will use these 16 configurations directly with no rotation.
+
+The 16 configurations look like this:
+
+<img width="630" height="575" alt="MagicaVoxel_R1yeT2HbUW" src="https://github.com/user-attachments/assets/53c57d2d-2587-4d23-b493-566a08077214" />
+
+(You can find these example tiles also in `mats/base/tilesets/multi_tileset_example.vox`, they were created as an example of a design that does not rotate, not to look pretty).
+
+The ordering in terms of the indices is:
+
+```
+ 0  1  2  3
+ 4  5  6  7
+ 8  9 10 11
+12 13 14 15
+```
+
+Be sure in MagicaVoxel that you have the default orientation, which is the X axis (red) going towards the right, and Y (green) up. Also, if you make some of these by rotating other models in MagicaVoxel, be sure to rotate the *voxels* (done by going into voxel edit mode, then using rotate around Z), not rotating the *object* (which you get by using rotate in the "scene" mode).
+
+
