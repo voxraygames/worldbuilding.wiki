@@ -30,7 +30,7 @@ Rather than voxel models, you can also make these out of brushes. To do so, firs
 
 Here's an example of tileset brushes used for landscape in-game:
 
-<img width="1157" height="701" alt="screenshot-2025-09-05-11-33-27" src="https://github.com/user-attachments/assets/24b52ea5-f88f-44bc-8f9f-9e6b282ed203" />
+<img width="926" height="561" alt="screenshot-2025-09-05-11-33-27" src="https://github.com/user-attachments/assets/d34427a6-8cc3-492f-b62e-32d80f29ea70" />
 
 ### Variants
 
