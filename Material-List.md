@@ -76,7 +76,7 @@ While any object _can_ be made of any material, there are patterns to their sour
 |  | Gem | Mined from Gem Piles | Crafting higher-level weapons |
 |  | Electronics | Found in chests and dropped by monsters | Crafting higher-level guns and tools |
 |  | Batteries | Found in chests and dropped by monsters | Crafting higher-level tools |
-|  | Chemicals | _Currently not very available_ | _Currently under-utilized_ |
+|  | Chemicals | Dropped by cultists | Used for crafting better healthpacks |
 |  | Gunpowder | Found in chests and dropped by monsters | Crafting ammunition |
 
 *** 
